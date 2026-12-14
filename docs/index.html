@@ -1,0 +1,214 @@
+<!doctype html>
+<html lang="it">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Torino Isometric – Torino in 3D da dati pubblici</title>
+<meta name="description" content="Una mappa 3D di Torino in stile isometrico, costruita da dati pubblici: palazzi del Comune, alberi, strade, tram e bus sugli orari GTT, monumenti fatti a mano. Lavoro in corso.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://lorihubgit.github.io/torino-isometric/">
+<link rel="canonical" href="https://lorihubgit.github.io/torino-isometric/">
+<meta property="og:title" content="Torino Isometric – Torino in 3D, da dati pubblici">
+<meta property="og:description" content="Mappa 3D di Torino in stile isometrico che gira nel browser: palazzi, alberi, strade, tram e bus sugli orari GTT, monumenti fatti a mano con la loro scheda, e la vista di notte. Lavoro in corso.">
+<meta property="og:image" content="https://lorihubgit.github.io/torino-isometric/anteprima.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Il centro di Torino visto dall'alto, con il Teatro Regio e i Giardini Reali">
+<meta property="og:locale" content="it_IT">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="claude:search" content="Mappa 3D di Torino in stile isometrico, vista dall'alto di sbieco, da esplorare trascinando e ingrandendo. Palazzi, strade, Po, parchi e alberi da dati pubblici, monumenti fatti a mano con una scheda ciascuno, e la vista di notte. Simile a una mappa isometrica da videogioco.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Silkscreen&display=swap">
+<style>
+  /* Layout: la mappa riempie lo schermo; due cartellini fissi negli angoli, che le dita attraversano. */
+  :root {
+    --cielo: #a9c7d8;
+    --pannello: rgba(28, 30, 38, .84);
+    --bordo: #1c1e26;
+    --ombra: rgba(0, 0, 0, .35);
+    --testo: #f1ead8;
+    --oro: #ffd27a;
+    --font-titolo: "Silkscreen", ui-monospace, Consolas, monospace;
+    --font-testo: ui-monospace, "Cascadia Mono", Consolas, "Courier New", monospace;
+  }
+  html, body { height: 100%; }
+  body { background: var(--cielo); color: var(--testo); overflow: hidden; }
+  #mappa { position: fixed; inset: 0; }
+  #mappa canvas { display: block; width: 100%; height: 100%; image-rendering: pixelated; touch-action: none; }
+  .riquadro {
+    position: fixed; pointer-events: none;
+    background: var(--pannello); color: var(--testo);
+    font: 12px/1.45 var(--font-testo); padding: 8px 10px;
+    border: 2px solid var(--bordo); box-shadow: 3px 3px 0 var(--ombra);
+  }
+  #titolo {
+    top: calc(12px + env(safe-area-inset-top, 0px));
+    left: calc(12px + env(safe-area-inset-left, 0px));
+    max-width: min(320px, calc(100% - 24px - env(safe-area-inset-left, 0px) - env(safe-area-inset-right, 0px)));
+  }
+  #titolo h1 { margin: 0 0 4px; font: 400 15px/1.1 var(--font-titolo); color: var(--oro); letter-spacing: .04em; }
+  #crediti {
+    bottom: calc(12px + env(safe-area-inset-bottom, 0px));
+    left: calc(12px + env(safe-area-inset-left, 0px));
+    max-width: min(540px, calc(100% - 24px - env(safe-area-inset-left, 0px) - env(safe-area-inset-right, 0px)));
+    font-size: 10px; opacity: .92;
+  }
+  #stato { top: 50%; left: 50%; transform: translate(-50%, -50%); }
+  /* fonti: chiuse di base (si aprono toccando), così non coprono la mappa sul telefono */
+  #crediti { pointer-events: auto; }
+  #crediti summary { cursor: pointer; color: var(--oro); list-style: none; }
+  #crediti summary::-webkit-details-marker { display: none; }
+  #crediti summary::before { content: "▸ "; }
+  #crediti details[open] summary::before { content: "▾ "; }
+  #crediti details div { margin-top: 4px; }
+  /* Luoghi accesi: cartellino col nome appeso sopra il monumento, nome accanto al mouse,
+     scheda con la descrizione. Testi messi dal codice (main.js), mai HTML preso dai dati. */
+  #etichetta {
+    transform: translate(-50%, calc(-100% - 6px));
+    display: flex; align-items: center; gap: 8px;
+    padding: 4px 6px 4px 9px; white-space: nowrap;
+  }
+  #etichetta .nome { font: 400 12px/1.2 var(--font-titolo); color: var(--oro); letter-spacing: .03em; }
+  #etichetta .info, #scheda .chiudi {
+    pointer-events: auto; cursor: pointer;
+    font: 700 12px/1 var(--font-testo); color: var(--bordo); background: var(--oro);
+    border: 2px solid var(--bordo); width: 22px; height: 22px; padding: 0;
+    box-shadow: 2px 2px 0 var(--ombra);
+  }
+  #etichetta .info:active, #scheda .chiudi:active { transform: translate(1px, 1px); box-shadow: 1px 1px 0 var(--ombra); }
+  /* Fermate (17/11/2026): nome scritto normale (il carattere a pixel ha solo maiuscole) e sotto le linee, tram e bus.
+     La posizione la sceglie main.js, che evita gli spilli "i" gialli. */
+  #etichetta.fermata { padding: 4px 8px; white-space: normal; max-width: 240px; }
+  #etichetta.fermata .nome { display: block; font: 700 12px/1.3 var(--font-testo); letter-spacing: 0; }
+  #etichetta.fermata .linee { font: 400 11px/1.35 var(--font-testo); color: var(--testo); margin-top: 1px; }
+  #etichetta.fermata .linee b { color: var(--oro); font-weight: 700; }
+  #suggerimento { font-size: 11px; padding: 3px 6px; white-space: nowrap; }
+  #scheda {
+    pointer-events: auto;
+    right: calc(12px + env(safe-area-inset-right, 0px));
+    bottom: calc(12px + env(safe-area-inset-bottom, 0px));
+    width: min(340px, calc(100% - 24px)); max-height: 60vh; overflow-y: auto;
+    font-size: 12px; padding: 10px 12px;
+  }
+  #scheda h2 { margin: 0 30px 4px 0; font: 400 14px/1.25 var(--font-titolo); color: var(--oro); }
+  #scheda .sotto { opacity: .8; margin-bottom: 6px; }
+  #scheda p { margin: 6px 0; }
+  #scheda .curiosita b { color: var(--oro); font-weight: 400; }
+  #scheda .fonti { margin-top: 8px; font-size: 10px; opacity: .85; }
+  #scheda .fonti a { color: var(--testo); }
+  #scheda .chiudi { position: absolute; top: 8px; right: 8px; font-size: 14px; }
+  /* "i" gialle (11/11/2026): uno spillo disegnato a pixel sopra ogni monumento fatto a mano, sempre
+     della stessa grandezza. La posizione la mette main.js (transform); ::before allarga la presa per il dito. */
+  #spilli { position: fixed; left: 0; top: 0; z-index: 0; }
+  .segno {
+    position: fixed; left: 0; top: 0; width: 26px; height: 30px; padding: 0; border: 0;
+    background: transparent no-repeat 0 0 / 100% 100%; image-rendering: pixelated; cursor: pointer;
+  }
+  .segno::before { content: ""; position: absolute; inset: -6px; }
+  .segno.piccolo { width: 13px; height: 15px; }
+  .segno.piccolo::before { inset: -5px; }
+  .segno:hover { filter: brightness(1.1); }
+  /* Notte (21/11/2026): il tasto sta dentro il riquadro del titolo; main.js gli cambia la scritta (Notte / Giorno). */
+  #tasto-notte {
+    pointer-events: auto; cursor: pointer; margin-top: 6px;
+    font: 400 11px/1 var(--font-titolo); letter-spacing: .04em; color: var(--bordo); background: var(--oro);
+    border: 2px solid var(--bordo); padding: 5px 8px; box-shadow: 2px 2px 0 var(--ombra);
+  }
+  #tasto-notte:active { transform: translate(1px, 1px); box-shadow: 1px 1px 0 var(--ombra); }
+  /* Titolo, riquadro Info e messaggio d'errore (13/12/2026, per la pubblicazione) */
+  #titolo .sotto { font-size: 11px; opacity: .85; margin-bottom: 6px; }
+  #tasto-info {
+    pointer-events: auto; cursor: pointer; margin-top: 6px; margin-left: 6px;
+    font: 400 11px/1 var(--font-titolo); letter-spacing: .04em; color: var(--testo); background: transparent;
+    border: 2px solid var(--testo); padding: 5px 8px; box-shadow: 2px 2px 0 var(--ombra);
+  }
+  #tasto-info:active { transform: translate(1px, 1px); box-shadow: 1px 1px 0 var(--ombra); }
+  #info {
+    pointer-events: auto; top: 50%; left: 50%; transform: translate(-50%, -50%);
+    width: min(560px, calc(100% - 24px)); max-height: min(80vh, calc(100% - 24px)); overflow-y: auto;
+    font-size: 12px; padding: 12px 14px; z-index: 5;
+  }
+  #info h2 { margin: 0 34px 6px 0; font: 400 15px/1.2 var(--font-titolo); color: var(--oro); }
+  #info h3 { margin: 12px 0 4px; font: 400 12px/1.2 var(--font-titolo); color: var(--oro); }
+  #info p, #info ul { margin: 6px 0; }
+  #info ul { padding-left: 18px; }
+  #info a { color: var(--oro); }
+  #info .chiudi {
+    pointer-events: auto; cursor: pointer; position: absolute; top: 8px; right: 8px;
+    font: 700 14px/1 var(--font-testo); color: var(--bordo); background: var(--oro);
+    border: 2px solid var(--bordo); width: 22px; height: 22px; padding: 0; box-shadow: 2px 2px 0 var(--ombra);
+  }
+  #info hr { border: 0; border-top: 1px solid rgba(241, 234, 216, .35); margin: 12px 0; }
+  #stato.errore { max-width: min(340px, calc(100% - 24px)); white-space: normal; border-color: #b0443a; }
+  [hidden] { display: none !important; }
+  @media (max-width: 600px) {
+    #tasto-notte { padding: 8px 10px; } /* più grande per il dito */
+    #tasto-info { padding: 8px 10px; }
+    .riquadro { font-size: 11px; padding: 6px 8px; }
+    #crediti { font-size: 9px; }
+    #scheda { left: calc(12px + env(safe-area-inset-left, 0px)); width: auto; max-height: 45vh; font-size: 12px; }
+    #etichetta .info { width: 28px; height: 28px; } /* più grande per il dito */
+  }
+</style>
+<script type="importmap">
+  {
+    "imports": {
+      "three": "https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js",
+      "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/"
+    }
+  }
+</script>
+<div id="mappa"></div>
+<div id="titolo" class="riquadro">
+  <h1>TORINO ISOMETRIC</h1>
+  <div class="sotto">Torino in 3D, vista dall'alto · lavoro in corso</div>
+  <div id="aiuto"></div>
+  <button id="tasto-notte" type="button" aria-pressed="false">Notte</button><button id="tasto-info" type="button" aria-haspopup="dialog">Info</button>
+</div>
+<div id="info" class="riquadro" hidden role="dialog" aria-label="Informazioni su Torino Isometric">
+  <button class="chiudi" type="button" aria-label="Chiudi">×</button>
+  <h2>Torino Isometric</h2>
+  <p>Una mappa 3D di Torino in stile isometrico, che gira nel browser. È un lavoro in corso: ci sono errori e cose che mancano.</p>
+  <p>Palazzi, strade, alberi e parchi vengono da dati pubblici (Comune di Torino, Regione Piemonte, OpenStreetMap). I monumenti con la <b>i</b> gialla sono ricostruiti a mano guardando foto e misure: sono interpretazioni, non rilievi ufficiali. Tram e bus si muovono sugli orari GTT: sono simulati, non in diretta.</p>
+  <p>Le immagini non le disegna un'IA: la scena 3D è costruita dal tuo browser con i dati. Il codice è stato scritto con agenti di intelligenza artificiale (Claude Code) diretti e controllati da Lorenzo Atzeni. Progetto non ufficiale: non è approvato dal Comune di Torino, dalla Regione Piemonte né da GTT.</p>
+  <p>L'idea viene da <a href="https://bedirhanyildirim.com/pixel-art-map-of-warsaw/" target="_blank" rel="noopener">Isometric Warsaw</a> di Bedirhan Yıldırım. Il suo codice non è pubblico e qui non è stato usato.</p>
+  <p>Codice, licenze e segnalazioni di errori: <a href="https://github.com/LoriHubGit/torino-isometric" target="_blank" rel="noopener">github.com/LoriHubGit/torino-isometric</a></p>
+  <hr>
+  <p lang="en"><b>Torino Isometric</b> is a 3D isometric-style map of Turin that runs in your browser. Work in progress: expect mistakes and gaps. Buildings, streets and trees come from open data (City of Turin, Piedmont Region, OpenStreetMap). Landmarks with a yellow <b>i</b> are hand-built interpretations from photos and measurements, not official surveys. Trams and buses move on the official GTT timetable: simulated, not live. The pictures are not AI-generated: your browser builds the 3D scene from the data. The code was written with AI agents (Claude Code), directed and checked by Lorenzo Atzeni. Unofficial project, not endorsed by the City of Turin, the Piedmont Region or GTT. The idea comes from <a href="https://bedirhanyildirim.com/pixel-art-map-of-warsaw/" target="_blank" rel="noopener">Isometric Warsaw</a> by Bedirhan Yıldırım; his code is not public and was not used.</p>
+  <h3>Fonti · Sources</h3>
+  <ul>
+    <li>Edifici, strade, marciapiedi, verde, acqua, alberi, foto aerea: <a href="https://geoportale.comune.torino.it" target="_blank" rel="noopener">Comune di Torino</a>, <a href="https://creativecommons.org/licenses/by/4.0/deed.it" target="_blank" rel="noopener">CC BY 4.0</a>. Elaborati da noi (tetti, colori, finestre, dettagli calcolati o inventati e dichiarati).</li>
+    <li>Terreno (DTM 5 m), foto aerea AGEA 2024, altezze di controllo: <a href="https://www.geoportale.piemonte.it" target="_blank" rel="noopener">Regione Piemonte</a>, <a href="https://creativecommons.org/licenses/by/4.0/deed.it" target="_blank" rel="noopener">CC BY 4.0</a>. Elaborati da noi.</li>
+    <li>Strisce pedonali, semafori, lampioni, binari e altro: © <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap contributors</a>, licenza ODbL.</li>
+    <li>Fermate, linee e orari di tram e bus: Data source: GTT S.p.A. – Gruppo Torinese Trasporti (<a href="https://www.gtt.to.it" target="_blank" rel="noopener">www.gtt.to.it</a>), solo uso non commerciale. I mezzi sono simulati dagli orari di un giorno feriale.</li>
+    <li>Lampioni che mancano in OpenStreetMap: messi dal programma lungo le strade.</li>
+    <li>Schede dei luoghi: testi nostri; i fatti vengono da it.wikipedia e MuseoTorino (la fonte è in ogni scheda).</li>
+    <li>Programmi e caratteri: <a href="https://threejs.org" target="_blank" rel="noopener">three.js</a> (licenza MIT, © three.js authors); carattere Silkscreen di Jason Kottke (<a href="https://fonts.google.com/specimen/Silkscreen" target="_blank" rel="noopener">licenza SIL OFL 1.1</a>).</li>
+  </ul>
+</div>
+<div id="crediti" class="riquadro"></div>
+<div id="stato" class="riquadro">Sto costruendo Torino… (la prima volta ci vuole qualche secondo)</div>
+<div id="etichetta" class="riquadro" hidden><span class="nome"></span><button class="info" type="button" aria-label="Scheda del luogo">i</button></div>
+<div id="suggerimento" class="riquadro" hidden></div>
+<div id="scheda" class="riquadro" hidden role="dialog" aria-label="Scheda del luogo"></div>
+<script>
+/* Info, e messaggio se il caricamento fallisce (13/12/2026). Script semplice, separato da main.js: non lo tocca. */
+(function () {
+  var info = document.getElementById('info'), tasto = document.getElementById('tasto-info');
+  function apri(v) { info.hidden = !v; if (v) info.scrollTop = 0; }
+  tasto.addEventListener('click', function () { apri(info.hidden); });
+  info.querySelector('.chiudi').addEventListener('click', function () { apri(false); });
+  window.addEventListener('keydown', function (e) { if (e.key === 'Escape' && !info.hidden) apri(false); });
+  function errore(t) { var s = document.getElementById('stato'); if (s && !s.classList.contains('errore')) { s.classList.add('errore'); s.textContent = t; } }
+  var NO_WEBGL = 'Non riesco a mostrare la mappa. Serve un browser recente con WebGL (Chrome, Safari, Firefox aggiornati). Su telefono, prova a chiudere altre schede.';
+  var c = document.createElement('canvas'), g = null;
+  try { g = c.getContext('webgl2'); } catch (e) {}
+  if (!g) errore(NO_WEBGL);
+  else { var x = g.getExtension('WEBGL_lose_context'); if (x) x.loseContext(); }
+  // un errore prima che la mappa sia pronta (main.js toglie #stato a fine caricamento): il riquadro non resta fermo per sempre
+  var GUASTO = 'Qualcosa è andato storto nel caricamento. Controlla la connessione e riprova ad aprire la pagina; se continua, serve un browser recente (Chrome, Safari, Firefox aggiornati).';
+  window.addEventListener('error', function (e) { if (document.getElementById('stato') && (e.target === window || (e.target && e.target.tagName === 'SCRIPT'))) errore(GUASTO); }, true);
+  window.addEventListener('unhandledrejection', function () { errore(GUASTO); });
+  setTimeout(function () { var s = document.getElementById('stato'); if (s && !s.classList.contains('errore')) s.textContent = 'Ci sta mettendo più del solito. Controlla la connessione o riprova.'; }, 20000);
+})();
+</script>
+<script type="module" src="main.js"></script>

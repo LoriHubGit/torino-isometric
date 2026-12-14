@@ -1,0 +1,593 @@
+{
+  "creato_il": "2026-11-07",
+  "nota_generale": "Le altezze pubblicate online sono rarissime. 'verificato' = numero letto in una fonte con URL; 'dedotto' = calcolato da numeri verificati; 'stima' = ricavata guardando foto di Wikimedia Commons (persone, auto, panchine come riferimento), errore probabile +/-25%. Colori indicativi: bronzo verde #4e6e5d, bronzo scuro #3d3a32, marmo bianco #e6e2d8, pietra grigia #a19d94. Campi aggiunti rispetto allo schema richiesto: 'foto' e, per le fontane, 'fontana'.",
+  "voci": [
+    {
+      "nome_carta": "MONUMENTO EMANUELE FILIBERTO",
+      "tipo": "equestre",
+      "figura": "bronzo",
+      "colore": "#4e6e5d",
+      "altezza_totale": 8.62,
+      "altezza_totale_etichetta": "verificato",
+      "basamento": 4.22,
+      "basamento_etichetta": "dedotto",
+      "scultore": "Carlo Marochetti",
+      "anno": "1838 (inaugurato il 4 novembre 1838)",
+      "note": "Guida del 1852: alto in tutto 8,62 m = basamento 0,87 + piedistallo 3,35 + statua equestre ('colosso') 4,40. Il basamento qui e' la somma 0,87 + 3,35 (dedotto). Piedistallo in granito rosso di Baveno con due bassorilievi in bronzo sui lati lunghi (San Quintino a ovest, Cateau-Cambresis a est). Misura dell'Ottocento: nessuna misura moderna trovata.",
+      "foto": {"file": "Torino - Caval ëd Brons latoA.jpg", "licenza": "CC BY 3.0"},
+      "fonti": [
+        {"titolo": "Stefani e Mondo, Torino e i suoi dintorni (1852), cap. III/IV - Wikisource", "url": "https://it.wikisource.org/wiki/Torino_e_suoi_dintorni/Capitolo_terzo/IV", "aperta_il": "2026-11-07"},
+        {"titolo": "Monumento a Emanuele Filiberto di Savoia - Wikipedia", "url": "https://it.wikipedia.org/wiki/Monumento_a_Emanuele_Filiberto_di_Savoia", "aperta_il": "2026-11-07"}
+      ]
+    },
+    {
+      "nome_carta": "MONUMENTO CARLO ALBERTO",
+      "tipo": "equestre",
+      "figura": "bronzo",
+      "colore": "#4e6e5d",
+      "altezza_totale": 14,
+      "altezza_totale_etichetta": "stima",
+      "basamento": 8.5,
+      "basamento_etichetta": "stima",
+      "scultore": "Carlo Marochetti",
+      "anno": "1856-1860, inaugurato il 21 luglio 1861",
+      "note": "Basamento a due livelli: grande base di marmo di Scozia, sopra un piedistallo rettangolare di granito rosso con 4 bassorilievi in bronzo. Ai 4 lati del piedistallo 4 figure femminili sedute in bronzo (allegorie); ai 4 angoli della base 4 soldati in piedi in bronzo (granatiere, artigliere, lanciere, bersagliere). In cima il re a cavallo con la spada alzata, rivolto verso Palazzo Carignano. Stima da foto (probabile 13-16 m): nessuna altezza trovata online. Probabilmente il libro di Morando (1880), parti non lette, la riporta.",
+      "foto": {"file": "Equestrian statue of Carlo Alberto (Torino).jpg", "licenza": "CC BY-SA 4.0"},
+      "fonti": [
+        {"titolo": "Monumento a Carlo Alberto - MuseoTorino", "url": "https://www.museotorino.it/view/s/b7983119ab7048dca1822f4dbe4251fd", "aperta_il": "2026-11-07"},
+        {"titolo": "Guida 'Torino - Storia ed arte', pp. 123-124 (pagine PDF di MuseoTorino, libro 327.1)", "url": "https://museotorino.it/resources/pdf/books/327.1/files/assets/common/downloads/page0131.pdf", "aperta_il": "2026-11-07"},
+        {"titolo": "Piazza Carlo Alberto (Torino) - Wikipedia", "url": "https://it.wikipedia.org/wiki/Piazza_Carlo_Alberto_(Torino)", "aperta_il": "2026-11-07"}
+      ]
+    },
+    {
+      "nome_carta": "MONUMENTO EMANUELE FILIBERTO DUCA D'AOSTA",
+      "tipo": "gruppo",
+      "figura": "bronzo",
+      "colore": "#3d3a32",
+      "altezza_totale": 6.5,
+      "altezza_totale_etichetta": "dedotto",
+      "basamento": 1.5,
+      "basamento_etichetta": "verificato",
+      "scultore": "Eugenio Baroni e Publio Morbiducci",
+      "anno": "1933-1937, inaugurato il 4 luglio 1937",
+      "note": "Wikipedia: piattaforma rettangolare larga 33,9 m; 'trincea' larga 28 m; al centro il Duca in piedi, statua alta 4,5 m su una base di 1,5 m; ai due capi della trincea due blocchi cubici ('capisaldi') alti 4 m, ognuno con 4 fanti alti 2,5 m (8 in tutto). Basamento verificato = base del Duca (1,5 m). Totale dedotto: 1,5 + 4,5 = 6 m sopra il fondo della trincea, piu' circa 0,5 m di piattaforma (stima). Le misure su Wikipedia non hanno una nota con la fonte. Materiale dei blocchi: pietra liscia; materiale dei fanti non verificato (in foto sembrano chiari).",
+      "foto": {"file": "Monumento al Duca e ai caduti (TO).jpg", "licenza": "CC BY-SA 4.0"},
+      "fonti": [
+        {"titolo": "Monumento al Duca d'Aosta - Wikipedia", "url": "https://it.wikipedia.org/wiki/Monumento_al_Duca_d'Aosta", "aperta_il": "2026-11-07"},
+        {"titolo": "Piazza Castello (Torino) - Wikipedia", "url": "https://it.wikipedia.org/wiki/Piazza_Castello_(Torino)", "aperta_il": "2026-11-07"}
+      ]
+    },
+    {
+      "nome_carta": "MONUMENTO ALFIERE DELL'ESERCITO SARDO",
+      "tipo": "in_piedi",
+      "figura": "marmo",
+      "colore": "#e6e2d8",
+      "altezza_totale": 7,
+      "altezza_totale_etichetta": "stima",
+      "basamento": 4.5,
+      "basamento_etichetta": "stima",
+      "scultore": "Vincenzo Vela",
+      "anno": "1856-1857, inaugurato nell'aprile 1859",
+      "note": "Alfiere in marmo bianco con sciabola e bandiera, davanti a Palazzo Madama, su alto piedistallo a gradoni con una lastra scura. Wikidata dice 'altezza 4,5 m' ma senza fonte e senza dire di cosa: dalla foto non puo' essere l'altezza totale (la statua sarebbe alta solo 1,4 m); forse e' il piedistallo. Dono dei milanesi.",
+      "foto": {"file": "2012 - panoramio (201).jpg", "licenza": "CC BY 3.0"},
+      "fonti": [
+        {"titolo": "Piazza Castello (Torino) - Wikipedia", "url": "https://it.wikipedia.org/wiki/Piazza_Castello_(Torino)", "aperta_il": "2026-11-07"},
+        {"titolo": "Monumento all'Alfiere dell'Esercito Sardo - MuseoTorino", "url": "https://www.museotorino.it/view/s/cc4001539662446292b8bf3209e80f79", "aperta_il": "2026-11-07"},
+        {"titolo": "Wikidata Q117038047 (altezza 4,5 m senza fonte)", "url": "https://www.wikidata.org/wiki/Q117038047", "aperta_il": "2026-11-07"}
+      ]
+    },
+    {
+      "nome_carta": "MONUMENTO AI CAVALIERI D'ITALIA",
+      "tipo": "equestre",
+      "figura": "bronzo",
+      "colore": "#4e6e5d",
+      "altezza_totale": 9,
+      "altezza_totale_etichetta": "stima",
+      "basamento": 4,
+      "basamento_etichetta": "stima",
+      "scultore": "Pietro Canonica",
+      "anno": "1923",
+      "note": "Cavaliere a cavallo in bronzo su un dado di pietra rossa, sopra un gradino rosso e una piattaforma bassa di pietra grigia. Lato sud di Palazzo Madama. Wikidata dice 4,9 m senza fonte: dalle proporzioni della foto e' plausibile come altezza del solo bronzo (cavallo + cavaliere), non del monumento intero. Le foto Gabinio (anni Venti-Trenta) dicono che prima stava sul lato verso via Po.",
+      "foto": {"file": "Monumento ai Cavalieri d'Italia (Turin) (1).jpg", "licenza": "CC BY-SA 4.0"},
+      "fonti": [
+        {"titolo": "Piazza Castello (Torino) - Wikipedia", "url": "https://it.wikipedia.org/wiki/Piazza_Castello_(Torino)", "aperta_il": "2026-11-07"},
+        {"titolo": "Wikidata Q122854096 (altezza 4,9 m senza fonte)", "url": "https://www.wikidata.org/wiki/Q122854096", "aperta_il": "2026-11-07"}
+      ]
+    },
+    {
+      "nome_carta": "MONUMENTO DIOSCURI CASTORE",
+      "tipo": "equestre",
+      "figura": "bronzo",
+      "colore": "#4e6e5d",
+      "altezza_totale": 6.5,
+      "altezza_totale_etichetta": "stima",
+      "basamento": 3.2,
+      "basamento_etichetta": "stima",
+      "scultore": "Abbondio Sangiorgio",
+      "anno": "1846-1848 (le fonti dicono 1847 o 1848)",
+      "note": "Statua equestre in bronzo (giovane nudo con cavallo impennato) sul pilastro di sinistra della cancellata di Pelagio Palagi (1835-1842), davanti a Palazzo Reale. Pilastro chiaro di pietra. Stima da foto notturna con persone vicine: pilastro circa 3 m, gruppo circa 3,5 m.",
+      "foto": {"file": "PalazzoRealeTorino.JPG", "licenza": "CC BY-SA 3.0"},
+      "fonti": [
+        {"titolo": "Piazza Castello (Torino) - Wikipedia", "url": "https://it.wikipedia.org/wiki/Piazza_Castello_(Torino)", "aperta_il": "2026-11-07"},
+        {"titolo": "Wikidata Q21141716", "url": "https://www.wikidata.org/wiki/Q21141716", "aperta_il": "2026-11-07"}
+      ]
+    },
+    {
+      "nome_carta": "MONUMENTO DIOSCURI POLLUCE",
+      "tipo": "equestre",
+      "figura": "bronzo",
+      "colore": "#4e6e5d",
+      "altezza_totale": 6.5,
+      "altezza_totale_etichetta": "stima",
+      "basamento": 3.2,
+      "basamento_etichetta": "stima",
+      "scultore": "Abbondio Sangiorgio",
+      "anno": "1846-1848 (le fonti dicono 1847 o 1848)",
+      "note": "Gemello di Castore, sul pilastro di destra della cancellata. Stesse misure stimate.",
+      "foto": {"file": "Il Dioscuro ammira la facciata di Palazzo Madama.jpg", "licenza": "CC BY-SA 4.0"},
+      "fonti": [
+        {"titolo": "Piazza Castello (Torino) - Wikipedia", "url": "https://it.wikipedia.org/wiki/Piazza_Castello_(Torino)", "aperta_il": "2026-11-07"},
+        {"titolo": "Wikidata Q21141722", "url": "https://www.wikidata.org/wiki/Q21141722", "aperta_il": "2026-11-07"}
+      ]
+    },
+    {
+      "nome_carta": "MONUMENTO CONTE VERDE - AMEDEO VI DI SAVOIA",
+      "tipo": "gruppo",
+      "figura": "bronzo",
+      "colore": "#3d3a32",
+      "altezza_totale": 8.5,
+      "altezza_totale_etichetta": "stima",
+      "basamento": 4.5,
+      "basamento_etichetta": "stima",
+      "scultore": "Pelagio Palagi",
+      "anno": "1847-1853",
+      "note": "Gruppo in bronzo: il Conte Verde in piedi con la spada sopra i nemici abbattuti. Piedistallo di granito grigio su gradini, chiuso da una cancellata. Al centro di Piazza Palazzo di Citta', davanti al Palazzo Civico. Nessuna misura trovata (la guida del 1852 lo cita senza numeri).",
+      "foto": {"file": "Monument to Conte Verde (Turin) March 2015.jpg", "licenza": "CC0"},
+      "fonti": [
+        {"titolo": "Stefani e Mondo, Torino e i suoi dintorni (1852), cap. III/IV - Wikisource", "url": "https://it.wikisource.org/wiki/Torino_e_suoi_dintorni/Capitolo_terzo/IV", "aperta_il": "2026-11-07"},
+        {"titolo": "Scheda ICCD della statua del Conte Verde nello scalone di Palazzo Reale (cita il monumento di Palagi, 1847-1853)", "url": "https://sigecweb.beniculturali.it/sigec/item/print/ICCD13886901", "aperta_il": "2026-11-07"}
+      ]
+    },
+    {
+      "nome_carta": "MONUMENTO CAMILLO BENSO CONTE DI CAVOUR",
+      "tipo": "gruppo",
+      "figura": "marmo",
+      "colore": "#e6e2d8",
+      "altezza_totale": 14.8,
+      "altezza_totale_etichetta": "verificato",
+      "basamento": 10.6,
+      "basamento_etichetta": "dedotto",
+      "scultore": "Giovanni Duprè",
+      "anno": "1865-1873 (Wikipedia: posto nel 1872; altre fonti: inaugurato nel 1873)",
+      "note": "Sta in Piazza Carlo Emanuele II (Piazza Carlina). Morando 1880: 'l'altezza totale del monumento e' poco meno di 15 metri, dei quali il gruppo principale ne occupa poco piu' di quattro'. 14,8 = 'poco meno di 15'; basamento dedotto = 14,8 - 4,2. Forma (stessa fonte): alta base rettangolare con i lati corti a semicerchio, gradinata; sul dado 2 figure maschili semidistese (lati lunghi) e 2 gruppi di donna seduta con 2 bambini (lati corti); in cima Cavour con l'Italia che gli porge la corona. Statue in marmo bianco di Carrara, parte architettonica in granito rosa di Baveno, bassorilievi e stemmi in bronzo.",
+      "foto": {"file": "Monument to Cavour (Turin) 01.jpg", "licenza": "CC BY-SA 4.0"},
+      "fonti": [
+        {"titolo": "Carlo Morando, I monumenti di Torino (1880), parte IV, pp. 198-201 circa - Politecnico di Torino", "url": "https://digit.biblio.polito.it/1075/", "aperta_il": "2026-11-07"},
+        {"titolo": "Piazza Carlo Emanuele II - Wikipedia", "url": "https://it.wikipedia.org/wiki/Piazza_Carlo_Emanuele_II", "aperta_il": "2026-11-07"}
+      ]
+    },
+    {
+      "nome_carta": "MONUMENTO VINCENZO GIOBERTI",
+      "tipo": "in_piedi",
+      "figura": "marmo",
+      "colore": "#e6e2d8",
+      "altezza_totale": 7.5,
+      "altezza_totale_etichetta": "stima",
+      "basamento": 4.3,
+      "basamento_etichetta": "stima",
+      "scultore": "Giovanni Albertoni",
+      "anno": "1859",
+      "note": "Gioberti in piedi, in marmo bianco (materiale dalla foto, non scritto nelle fonti lette), su piedistallo con bassorilievo, al centro di Piazza Carignano.",
+      "foto": {"file": "Monumento a Gioberti Carignano.jpg", "licenza": "CC BY-SA 3.0"},
+      "fonti": [
+        {"titolo": "Piazza Carignano - Wikipedia", "url": "https://it.wikipedia.org/wiki/Piazza_Carignano", "aperta_il": "2026-11-07"}
+      ]
+    },
+    {
+      "nome_carta": "FONTANA DEL PO",
+      "tipo": "fontana_con_statue",
+      "figura": "marmo",
+      "colore": "#e6e2d8",
+      "altezza_totale": 4,
+      "altezza_totale_etichetta": "stima",
+      "basamento": 1.2,
+      "basamento_etichetta": "stima",
+      "scultore": "Umberto Baglioni (piazza progettata da Marcello Piacentini)",
+      "anno": "1937",
+      "note": "Grande figura maschile barbuta semidistesa (il fiume Po), in pietra bianca (marmo, dalla foto), su una mensola di pietra appoggiata al muro posteriore della chiesa di San Carlo, sopra una vasca. Che il Po sia dietro San Carlo e' dedotto: Wikipedia dice che un pezzo di cornice di Santa Cristina e' caduto sulla fontana della Dora, quindi la Dora sta dietro Santa Cristina.",
+      "fontana": {"vasca_bassa": true, "statue_in_mezzo": false, "zampilli": "non verificato"},
+      "foto": {"file": "Torino, piazza CLN (03).jpg", "licenza": "CC BY-SA 4.0"},
+      "fonti": [
+        {"titolo": "Piazza CLN - Wikipedia", "url": "https://it.wikipedia.org/wiki/Piazza_CLN", "aperta_il": "2026-11-07"}
+      ]
+    },
+    {
+      "nome_carta": "FONTANA DELLA DORA RIPARIA",
+      "tipo": "fontana_con_statue",
+      "figura": "marmo",
+      "colore": "#e6e2d8",
+      "altezza_totale": 4,
+      "altezza_totale_etichetta": "stima",
+      "basamento": 1.2,
+      "basamento_etichetta": "stima",
+      "scultore": "Umberto Baglioni",
+      "anno": "1937",
+      "note": "Gemella della Fontana del Po: figura femminile semidistesa (la Dora) su mensola di pietra contro il muro posteriore di Santa Cristina, sopra una vasca. Vasche svuotate nel 1987, restaurate nel 2005 e di nuovo nel 2014 (Wikipedia).",
+      "fontana": {"vasca_bassa": true, "statue_in_mezzo": false, "zampilli": "non verificato"},
+      "foto": {"file": "Fontana della Dora, Piazza C.L.N, Torino, Italia.jpg", "licenza": "CC BY-SA 4.0"},
+      "fonti": [
+        {"titolo": "Piazza CLN - Wikipedia", "url": "https://it.wikipedia.org/wiki/Piazza_CLN", "aperta_il": "2026-11-07"}
+      ]
+    },
+    {
+      "nome_carta": "MONUMENTO CARABINIERE REALE",
+      "tipo": "gruppo",
+      "figura": "bronzo",
+      "colore": "#3d3a32",
+      "altezza_totale": 12,
+      "altezza_totale_etichetta": "stima",
+      "basamento": 8.5,
+      "basamento_etichetta": "stima",
+      "scultore": "Edoardo Rubino",
+      "anno": "1925-1933, inaugurato il 22 ottobre 1933",
+      "note": "Podio largo e basso con altorilievi in bronzo, gradini davanti; al centro un pilone scanalato di pietra con la statua del carabiniere in piedi alla base; in cima un gruppo in bronzo (il giuramento). Wikipedia parla di 'podio di 25 metri' senza dire se e' altezza o lunghezza: dalla foto e' quasi certamente la lunghezza. Viale dei Partigiani angolo viale I Maggio.",
+      "foto": {"file": "Gabinio.Il Monumento-al Carabiniere. Torino-Il Monumento Al Carabiniere Reale, Giardini Di Palazzo Reale, Vista Frontale Verticale 027B10.jpg", "licenza": "CC BY 3.0 it"},
+      "fonti": [
+        {"titolo": "Monumento nazionale al Carabiniere - Wikipedia", "url": "https://it.wikipedia.org/wiki/Monumento_nazionale_al_Carabiniere", "aperta_il": "2026-11-07"}
+      ]
+    },
+    {
+      "nome_carta": "MONUMENTO FONTANA DI NEREIDE E TRITONI",
+      "tipo": "fontana_con_statue",
+      "figura": "marmo",
+      "colore": "#e6e2d8",
+      "altezza_totale": 5,
+      "altezza_totale_etichetta": "stima",
+      "basamento": 1.5,
+      "basamento_etichetta": "stima",
+      "scultore": "non verificato",
+      "anno": "non verificato (Settecento)",
+      "note": "Gruppo barocco di marmo bianco (una nereide in alto, tritoni e animali marini) su uno scoglio al centro di una grande vasca rotonda nei Giardini Reali. La vasca la da' la carta. Altezza stimata sopra il bordo della vasca. Nella foto non si vedono zampilli accesi. Scultore e anno non cercati per mancanza di tempo.",
+      "fontana": {"vasca_bassa": true, "statue_in_mezzo": true, "zampilli": "non verificato"},
+      "foto": {"file": "Torino - Palazzo Reale di Torino - Fontana dei Tritoni e della Nereide.JPG", "licenza": "CC BY-SA 4.0"},
+      "fonti": [
+        {"titolo": "Foto Commons della fontana", "url": "https://commons.wikimedia.org/wiki/File:Torino_-_Palazzo_Reale_di_Torino_-_Fontana_dei_Tritoni_e_della_Nereide.JPG", "aperta_il": "2026-11-07"}
+      ]
+    },
+    {
+      "nome_carta": "MONUMENTO FONTANA ANGELICA",
+      "tipo": "fontana_con_statue",
+      "figura": "bronzo",
+      "colore": "#3d3a32",
+      "altezza_totale": 6.5,
+      "altezza_totale_etichetta": "stima",
+      "basamento": 3.5,
+      "basamento_etichetta": "stima",
+      "scultore": "Giovanni Riva",
+      "anno": "inaugurata il 28 ottobre 1930 (bronzi 1926-1929)",
+      "note": "Quattro gruppi in bronzo (Primavera, Estate, Autunno, Inverno) su basamento di sienite della Balma; nella vasca 12 mascheroni con i segni zodiacali. In foto: due grandi blocchi di pietra ai lati con le figure, una vasca centrale a gradoni e una vasca bassa esterna con ringhiera. Autunno e Inverno versano acqua; in foto ci sono getti d'acqua. Piazza Solferino.",
+      "fontana": {"vasca_bassa": true, "statue_in_mezzo": false, "zampilli": true},
+      "foto": {"file": "Fontana Torino.jpg", "licenza": "CC BY-SA 4.0"},
+      "fonti": [
+        {"titolo": "Fontana Angelica (rimanda a Piazza Solferino) - Wikipedia", "url": "https://it.wikipedia.org/wiki/Fontana_Angelica", "aperta_il": "2026-11-07"}
+      ]
+    },
+    {
+      "nome_carta": "MONUMENTO GIUSEPPE GARIBALDI",
+      "tipo": "in_piedi",
+      "figura": "bronzo",
+      "colore": "#3d3a32",
+      "altezza_totale": 9,
+      "altezza_totale_etichetta": "stima",
+      "basamento": 6,
+      "basamento_etichetta": "stima",
+      "scultore": "Odoardo Tabacchi",
+      "anno": "1887 (concorso del 1883)",
+      "note": "Garibaldi in piedi, in bronzo, su un piedistallo a forma di rocce di granito; alla base una figura femminile e un leone in pietra chiara (materiale non verificato). Corso Cairoli, verso il Po. Scultore e anno visti solo negli estratti di ricerca (schede Lombardia Beni Culturali e SIGEC), pagine non aperte.",
+      "foto": {"file": "Monumento a Garibaldi - Torino.jpg", "licenza": "CC BY-SA 3.0"},
+      "fonti": [
+        {"titolo": "Scheda fotografica Lombardia Beni Culturali IMM-S0110-0000218 (solo estratto di ricerca)", "url": "https://lombardiabeniculturali.it/fotografie/schede-complete/IMM-S0110-0000218", "aperta_il": "2026-11-07"}
+      ]
+    },
+    {
+      "nome_carta": "MONUMENTO VITTORIO EMANUELE I",
+      "tipo": "in_piedi",
+      "figura": "marmo",
+      "colore": "#e6e2d8",
+      "altezza_totale": 9.5,
+      "altezza_totale_etichetta": "stima",
+      "basamento": 6.5,
+      "basamento_etichetta": "stima",
+      "scultore": "Giuseppe Gaggini",
+      "anno": "1849-1869, collocato nel 1885",
+      "note": "Statua colossale in piedi con lo scettro, su alto piedistallo con iscrizione e stemma, ai piedi della scalinata della Gran Madre. Un estratto di ricerca parlava di 'quasi dieci metri' ma non ho ritrovato la pagina: non verificato, coerente con la stima.",
+      "foto": {"file": "Torino, statua di Vittorio Emanuele I di Savoia (01).jpg", "licenza": "CC BY-SA 4.0"},
+      "fonti": [
+        {"titolo": "Gran Madre di Dio - airial.travel (Gaggini, 1849-1869, collocata 1885)", "url": "https://airial.travel/attractions/italy/torino/gran-madre-di-dio-turin-q7ZUnMfJ", "aperta_il": "2026-11-07"},
+        {"titolo": "Wikidata Q126877067", "url": "https://www.wikidata.org/wiki/Q126877067", "aperta_il": "2026-11-07"}
+      ]
+    },
+    {
+      "nome_carta": "MONUMENTO ALFONSO FERRERO DELLA MARMORA",
+      "tipo": "equestre",
+      "figura": "bronzo",
+      "colore": "#3d3a32",
+      "altezza_totale": 8,
+      "altezza_totale_etichetta": "stima",
+      "basamento": 4.2,
+      "basamento_etichetta": "stima",
+      "scultore": "Stanislao Grimaldi (secondo Wikidata)",
+      "anno": "non verificato",
+      "note": "Generale a cavallo in bronzo su piedistallo chiaro con volute e targa in bronzo, su gradini, al centro di Piazza Bodoni. Stima da foto con panchina in primo piano.",
+      "foto": {"file": "Alfonso La Marmora Monumento Torino.jpg", "licenza": "CC BY-SA 4.0"},
+      "fonti": [
+        {"titolo": "Categoria Commons del monumento (autore letto da Wikidata, voce 'Equestrian statue of Alfonso La Marmora')", "url": "https://commons.wikimedia.org/wiki/Category:Equestrian_statue_of_Alfonso_La_Marmora_(Torino)", "aperta_il": "2026-11-07"}
+      ]
+    },
+    {
+      "nome_carta": "MONUMENTO GIUSEPPE MAZZINI",
+      "tipo": "seduto",
+      "figura": "bronzo",
+      "colore": "#4e6e5d",
+      "altezza_totale": 7.5,
+      "altezza_totale_etichetta": "stima",
+      "basamento": 4.8,
+      "basamento_etichetta": "stima",
+      "scultore": "Luigi Belli",
+      "anno": "1917 (inaugurato il 15 luglio 1917)",
+      "note": "Mazzini seduto, in bronzo, su piedistallo con bassorilievo, davanti a una balaustra a esedra con due lampade/urne in bronzo ai lati, su un largo basamento a gradoni. Sta nello slargo di via Andrea Doria / via Pomba / via dei Mille (titoli delle foto Gabinio), vicino a Piazza Bodoni. Autore e anno visti solo negli estratti di ricerca (waymarking, biografia di Belli).",
+      "foto": {"file": "Giuseppe Mazzini Torino.jpg", "licenza": "CC BY-SA 4.0"},
+      "fonti": [
+        {"titolo": "Giuseppe Mazzini - Turin (waymarking, solo estratto di ricerca)", "url": "https://www.waymarking.com/waymarks/WMN9YG_Giuseppe_Mazzini_Turin_Italy", "aperta_il": "2026-11-07"}
+      ]
+    },
+    {
+      "nome_carta": "MONUMENTO GIUSEPPE LUIGI LAGRANGE",
+      "tipo": "in_piedi",
+      "figura": "marmo",
+      "colore": "#d8d2c4",
+      "altezza_totale": 7,
+      "altezza_totale_etichetta": "stima",
+      "basamento": 4,
+      "basamento_etichetta": "stima",
+      "scultore": "Giovanni Albertoni",
+      "anno": "1867",
+      "note": "Lagrange in piedi, pietra chiara (marmo dalla foto, materiale non scritto nelle fonti), in Piazza Lagrange. Autore e anno visti negli estratti di ricerca (MuseoTorino).",
+      "foto": {"file": "Statue-Joseph-Louis-Lagrange-Italy-Turin.jpg", "licenza": "CC BY-SA 3.0"},
+      "fonti": [
+        {"titolo": "Categoria Commons del monumento", "url": "https://commons.wikimedia.org/wiki/Category:Monumento_a_Giuseppe_Luigi_Lagrange_(Turin)", "aperta_il": "2026-11-07"}
+      ]
+    },
+    {
+      "nome_carta": "FONTANA DELLE QUATTRO STAGIONI",
+      "tipo": "fontana_con_statue",
+      "figura": "pietra",
+      "colore": "#d8d2c4",
+      "altezza_totale": 7,
+      "altezza_totale_etichetta": "stima",
+      "basamento": 4.5,
+      "basamento_etichetta": "stima",
+      "scultore": "progetto di Carlo Ceppi; gruppi dei fiumi di Luigi Contratti, Edoardo Rubino, Giacomo Cometti, Cesare Biscarra, Cesare Reduzzi",
+      "anno": "1898",
+      "note": "ATTENZIONE: con questo nome non ho trovato nessuna fontana a Torino. Al Valentino c'e' la Fontana dei Dodici Mesi, la cui decorazione unisce mesi e stagioni: i dati qui sono suoi. Grande vasca ovale bassa con balaustra; muro con tre cascate; in cima 4 gruppi dei fiumi del Piemonte (Po, Dora, Stura, Sangone) e 12 statue dei mesi. Altra possibilita': l'esedra con le statue delle Quattro Stagioni accanto alla Fontana di Nereide e Tritoni nei Giardini Reali. Va controllato dove cade il poligono della carta.",
+      "fontana": {"vasca_bassa": true, "statue_in_mezzo": false, "zampilli": "cascate"},
+      "foto": {"file": "Torino Fontana dei 12 Mesi 07.jpg", "licenza": "CC BY-SA 4.0"},
+      "fonti": [
+        {"titolo": "Fountain of the Twelve Months - Italy World's Fairs (UC San Diego)", "url": "https://iwf3.ucsd.edu/built-environment-objects/permanent-structures/fountain-of-the-twelve-months", "aperta_il": "2026-11-07"},
+        {"titolo": "Parco del Valentino - Wikipedia", "url": "https://it.wikipedia.org/wiki/Parco_del_Valentino", "aperta_il": "2026-11-07"}
+      ]
+    },
+    {
+      "nome_carta": "MONUMENTO ARTIGLIERE - ARCO MONUMENTALE",
+      "tipo": "arco",
+      "figura": "pietra",
+      "colore": "#6f6c66",
+      "altezza_totale": 13,
+      "altezza_totale_etichetta": "stima",
+      "basamento": 1,
+      "basamento_etichetta": "stima",
+      "scultore": "Pietro Canonica",
+      "anno": "1927-1930, inaugurato il 15 giugno 1930",
+      "note": "Arco a pianta ottagonale (estratto MuseoTorino), pietra scura con riquadri chiari, gradinata di 6 scalini (basamento 1 m stimato da 6 gradini). Bronzo e granito secondo Wikipedia, 'marmoreo' secondo MuseoTorino: le fonti non concordano. Statua di Santa Barbara al centro, quattro rilievi, mortaio da 210 e bombarda nelle nicchie. Stima da foto con auto vicine. Ingresso nord del Valentino, viale Virgilio / corso Vittorio Emanuele II.",
+      "foto": {"file": "Torino Arco monumentale all'Arma di Artigleria 1.jpg", "licenza": "CC BY-SA 4.0"},
+      "fonti": [
+        {"titolo": "Arco monumentale all'Arma di Artiglieria - Wikipedia", "url": "https://it.wikipedia.org/wiki/Arco_monumentale_all'Arma_di_Artiglieria", "aperta_il": "2026-11-07"},
+        {"titolo": "MuseoTorino, libro 533 p. 780 (solo estratto di ricerca)", "url": "https://museotorino.it/resources/pdf/books/533/files/assets/common/downloads/page0780.pdf", "aperta_il": "2026-11-07"}
+      ]
+    },
+    {
+      "nome_carta": "MASSIMO D'AZEGLIO",
+      "tipo": "in_piedi",
+      "figura": "bronzo",
+      "colore": "#3d3a32",
+      "altezza_totale": 8,
+      "altezza_totale_etichetta": "stima",
+      "basamento": 5,
+      "basamento_etichetta": "stima",
+      "scultore": "Alfonso Balzico",
+      "anno": "1873",
+      "note": "Parco del Valentino, angolo corso Massimo d'Azeglio / corso Vittorio Emanuele II. Posa e materiale non verificati, foto non guardata: stima generica.",
+      "fonti": [
+        {"titolo": "Parco del Valentino - Wikipedia", "url": "https://it.wikipedia.org/wiki/Parco_del_Valentino", "aperta_il": "2026-11-07"}
+      ]
+    },
+    {
+      "nome_carta": "DANIELE MANIN",
+      "tipo": "fontana_con_statue",
+      "figura": "marmo",
+      "colore": "#e6e2d8",
+      "altezza_totale": 6,
+      "altezza_totale_etichetta": "stima",
+      "basamento": 3,
+      "basamento_etichetta": "stima",
+      "scultore": "Vincenzo Vela",
+      "anno": "1858-1861, posto nel 1874 al centro di una fontana dell'Aiuola Balbo",
+      "note": "Figura femminile (l'Italia incoronata) con un medaglione ovale col ritratto di Manin; al centro del Giardino Balbo, circondata da fontane. Materiale non verificato (marmo e' un'ipotesi). Stima generica.",
+      "fontana": {"vasca_bassa": true, "statue_in_mezzo": true, "zampilli": "si' secondo Wikipedia ('fontane verticali')"},
+      "fonti": [
+        {"titolo": "Piazza Cavour (Torino) - Wikipedia", "url": "https://it.wikipedia.org/wiki/Piazza_Cavour_(Torino)", "aperta_il": "2026-11-07"}
+      ]
+    },
+    {
+      "nome_carta": "MAHATMA GANDHI",
+      "tipo": "busto",
+      "figura": "bronzo",
+      "colore": "#3d3a32",
+      "altezza_totale": 2.3,
+      "altezza_totale_etichetta": "stima",
+      "basamento": 1.6,
+      "basamento_etichetta": "stima",
+      "scultore": "non verificato",
+      "anno": "1956",
+      "note": "'Piccolo busto' sulla collinetta dei giardini di Piazza Cavour. Materiale non verificato.",
+      "fonti": [
+        {"titolo": "Piazza Cavour (Torino) - Wikipedia", "url": "https://it.wikipedia.org/wiki/Piazza_Cavour_(Torino)", "aperta_il": "2026-11-07"}
+      ]
+    },
+    {
+      "nome_carta": "PIETRO PALEOCAPA",
+      "tipo": "in_piedi",
+      "figura": "marmo",
+      "colore": "#e6e2d8",
+      "altezza_totale": 6.5,
+      "altezza_totale_etichetta": "stima",
+      "basamento": 3.5,
+      "basamento_etichetta": "stima",
+      "scultore": "Odoardo Tabacchi",
+      "anno": "1871 (inaugurato il 18 settembre)",
+      "note": "In marmo. La posa (in piedi o seduto) NON e' verificata: guardare una foto prima di costruirlo. Un catalogo d'asta lo mette in Piazza Carlo Felice, le altre fonti in Piazza Paleocapa.",
+      "fonti": [
+        {"titolo": "archivioscultura: 1871, marmo, Torino, piazza Paleocapa", "url": "https://archivioscultura.blogspot.com/2007/07/1871-marmo-torino-piazza-paleocapa-la.html", "aperta_il": "2026-11-07"}
+      ]
+    },
+    {
+      "nome_carta": "GIOVANNI BATTISTA BOTTERO",
+      "tipo": "in_piedi",
+      "figura": "bronzo",
+      "colore": "#3d3a32",
+      "altezza_totale": 6,
+      "altezza_totale_etichetta": "stima",
+      "basamento": 3.2,
+      "basamento_etichetta": "stima",
+      "scultore": "Odoardo Tabacchi",
+      "anno": "1898-1899",
+      "note": "Statua in bronzo piu' grande del vero, in piedi con soprabito lungo, in Largo IV Marzo (estratti di ricerca: waymarking e Dizionario Biografico).",
+      "fonti": [
+        {"titolo": "Giovan Battista Bottero - Turin (waymarking, solo estratto di ricerca)", "url": "https://waymarking.com/waymarks/wmVAJ6_Giovan_Battista_Bottero_Turin_Italy", "aperta_il": "2026-11-07"}
+      ]
+    },
+    {
+      "nome_carta": "GUGLIELMO PEPE",
+      "tipo": "in_piedi",
+      "figura": "marmo",
+      "colore": "#e6e2d8",
+      "altezza_totale": 5.5,
+      "altezza_totale_etichetta": "stima",
+      "basamento": 3,
+      "basamento_etichetta": "stima",
+      "scultore": "Stefano Butti",
+      "anno": "1858 (Wikipedia scrive 1837: quasi certamente sbagliato, Pepe mori' nel 1855)",
+      "note": "Morando 1880: Pepe in piedi che ordina di passare il Po, con un piccolo cannone e una bandiera 'veramente di marmo' (quindi statua di marmo, dedotto); piedistallo di granito 'di modestissimo disegno'. Prima nel giardino dei Ripari, poi all'angolo tra via Rolando e via Maria Teresa.",
+      "fonti": [
+        {"titolo": "Carlo Morando, I monumenti di Torino (1880), parte IV, pp. 163-164 - Politecnico di Torino", "url": "https://digit.biblio.polito.it/1075/", "aperta_il": "2026-11-07"},
+        {"titolo": "Piazza Cavour (Torino) - Wikipedia", "url": "https://it.wikipedia.org/wiki/Piazza_Cavour_(Torino)", "aperta_il": "2026-11-07"}
+      ]
+    },
+    {
+      "nome_carta": "CARLO FELICE NICOLIS DI ROBILANT",
+      "tipo": "in_piedi",
+      "figura": "bronzo",
+      "colore": "#3d3a32",
+      "altezza_totale": 6.5,
+      "altezza_totale_etichetta": "stima",
+      "basamento": 3.5,
+      "basamento_etichetta": "stima",
+      "scultore": "Giacomo Ginotti",
+      "anno": "1896 (inaugurato nel 1900)",
+      "note": "'Statua bronzea' nei giardini di Piazza Cavour. Posa non verificata.",
+      "fonti": [
+        {"titolo": "Piazza Cavour (Torino) - Wikipedia", "url": "https://it.wikipedia.org/wiki/Piazza_Cavour_(Torino)", "aperta_il": "2026-11-07"}
+      ]
+    },
+    {
+      "nome_carta": "CAIO GIULIO CESARE",
+      "tipo": "in_piedi",
+      "figura": "bronzo",
+      "colore": "#3d3a32",
+      "altezza_totale": 4.5,
+      "altezza_totale_etichetta": "stima",
+      "basamento": 1.8,
+      "basamento_etichetta": "stima",
+      "scultore": "copia moderna di statua antica",
+      "anno": "1934-1935 (copie del restauro del 1934, dono del 1935)",
+      "note": "Copia in bronzo davanti alla Porta Palatina, lato interno. Posa in piedi presunta (non scritta nella fonte).",
+      "fonti": [
+        {"titolo": "Porta Palatina - Wikipedia", "url": "https://it.wikipedia.org/wiki/Porta_Palatina", "aperta_il": "2026-11-07"}
+      ]
+    },
+    {
+      "nome_carta": "OTTAVIANO CESARE AUGUSTO",
+      "tipo": "in_piedi",
+      "figura": "bronzo",
+      "colore": "#3d3a32",
+      "altezza_totale": 4.5,
+      "altezza_totale_etichetta": "stima",
+      "basamento": 1.8,
+      "basamento_etichetta": "stima",
+      "scultore": "copia moderna di statua antica",
+      "anno": "1934-1935",
+      "note": "Gemella di Cesare, davanti alla Porta Palatina. Posa in piedi presunta.",
+      "fonti": [
+        {"titolo": "Porta Palatina - Wikipedia", "url": "https://it.wikipedia.org/wiki/Porta_Palatina", "aperta_il": "2026-11-07"}
+      ]
+    },
+    {
+      "nome_carta": "GRUPPI ALLEGORICI PONTE UMBERTO I",
+      "tipo": "gruppo",
+      "figura": "bronzo",
+      "colore": "#3d3a32",
+      "altezza_totale": 6,
+      "altezza_totale_etichetta": "stima",
+      "basamento": 3,
+      "basamento_etichetta": "stima",
+      "scultore": "Luigi Contratti (Valore, Pieta') e Reduzzi (Arte, Industria; nome di battesimo discorde: Cesare o Giovanni)",
+      "anno": "1911",
+      "note": "Quattro gruppi, uno per angolo del ponte, aggiunti per l'Esposizione del 1911. Bronzo secondo l'estratto di ricerca; Wikipedia non lo dice. Altezza misurata dal piano del ponte.",
+      "fonti": [
+        {"titolo": "Ponte Umberto I (Torino) - Wikipedia", "url": "https://it.wikipedia.org/wiki/Ponte_Umberto_I_(Torino)", "aperta_il": "2026-11-07"}
+      ]
+    },
+    {
+      "nome_carta": "CESARE BALBO",
+      "tipo": "seduto",
+      "figura": "marmo",
+      "colore": "#e6e2d8",
+      "altezza_totale": 5.5,
+      "altezza_totale_etichetta": "stima",
+      "basamento": 3,
+      "basamento_etichetta": "stima",
+      "scultore": "Vincenzo Vela",
+      "anno": "non verificato",
+      "note": "Balbo seduto, assorto, nel Giardino Balbo lato via Accademia Albertina. Materiale non verificato (marmo e' un'ipotesi).",
+      "fonti": [
+        {"titolo": "Piazza Cavour (Torino) - Wikipedia", "url": "https://it.wikipedia.org/wiki/Piazza_Cavour_(Torino)", "aperta_il": "2026-11-07"}
+      ]
+    },
+    {
+      "nome_carta": "EDMONDO DE AMICIS",
+      "tipo": "gruppo",
+      "figura": "bronzo",
+      "colore": "#3d3a32",
+      "altezza_totale": 3.5,
+      "altezza_totale_etichetta": "stima",
+      "basamento": 1,
+      "basamento_etichetta": "stima",
+      "scultore": "Edoardo Rubino",
+      "anno": "1909-1923 (inaugurato nel 1923)",
+      "note": "Esedra con molti bambini in pose diverse e medaglione col ritratto di De Amicis sulla base (scheda ICCD, solo estratto di ricerca). Giardino Sambuy, Piazza Carlo Felice. Materiale non verificato. Forma bassa e larga, piu' muretto che statua.",
+      "fonti": [
+        {"titolo": "Scheda ICCD (solo estratto di ricerca)", "url": "https://sigecweb.beniculturali.it/sigec/item/print/ICCD2338722", "aperta_il": "2026-11-07"}
+      ]
+    }
+  ]
+}
