@@ -45,9 +45,16 @@ const ST = ST1 && VICINO === 'b' ? { ...ST1, vicinoB: true } : ST1;
 // (più dettaglio, scelta di Lorenzo); la versione di prima 2.
 let pixel = TOCCO || ST ? 1 : 2;
 if (/[?&]pixel=[1-4]/.test(location.search)) pixel = Number(location.search.match(/[?&]pixel=([1-4])/)[1]);
+// Due lingue (14/12/2026): inglese di partenza, italiano col tasto IT (torino-pixel.html). Dove il testo sta fermo nella pagina si
+// scrivono tutte e due e il CSS ne mostra una; dove si riscrive ogni volta si usa tr().
+const IN_ITALIANO = () => document.documentElement.lang === 'it';
+const tr = (it, en) => (IN_ITALIANO() ? it : en);
+const due = (it, en) => `<span data-en>${en}</span><span data-it>${it}</span>`;
 document.getElementById('aiuto').innerHTML = TOCCO
-  ? 'Un dito: sposta<br>Due dita: zoom e ruota<br>Tocca un monumento: nome · <b>i</b> gialla: scheda'
-  : 'Trascina: sposta · Rotella: zoom<br>Tasto destro o Q/E: ruota · G: torna dritto<br>T: vista più alta o più bassa · 1–4: grandezza dei pixel · N: notte<br>Clic su un monumento: nome · <b>i</b> gialla: scheda';
+  ? due('Un dito: sposta<br>Due dita: zoom e ruota<br>Tocca un monumento: nome · <b>i</b> gialla: scheda',
+    'One finger: move<br>Two fingers: zoom and rotate<br>Tap a landmark: name · yellow <b>i</b>: card')
+  : due('Trascina: sposta · Rotella: zoom<br>Tasto destro o Q/E: ruota · G: torna dritto<br>T: vista più alta o più bassa · 1–4: grandezza dei pixel · N: notte<br>Clic su un monumento: nome · <b>i</b> gialla: scheda',
+    'Drag: move · Wheel: zoom<br>Right-drag or Q/E: rotate · G: straighten<br>T: higher or lower view · 1–4: pixel size · N: night<br>Click a landmark: name · yellow <b>i</b>: card');
 
 // I dati arrivano compressi (gzip): il browser li scompatta da sé. Se il server li ha
 // già scompattati, o se il browser è vecchio, si usa la versione normale.
@@ -263,7 +270,7 @@ const primo = quadrati.find((q) => q.iniziale);
 // Fonti (13/11/2026): chiuse anche sul PC, perché aperte coprivano metà mappa. Resta sempre visibile una riga corta
 // con i nomi delle fonti (OpenStreetMap chiede di essere citato dove si vede la mappa); un clic apre l'elenco intero.
 document.getElementById('crediti').innerHTML =
-  `<details><summary>Dati © OpenStreetMap contributors, Comune di Torino, Regione Piemonte, GTT · <u>fonti</u></summary><div>${primo.dati.crediti.join('<br>')}</div></details>`;
+  `<details><summary>${due('Dati', 'Data')} © OpenStreetMap contributors, Comune di Torino, Regione Piemonte, GTT · <u>${due('fonti', 'sources')}</u></summary><div><span data-en>The sources in English are under Info. Detailed notes, in Italian:<br></span>${primo.dati.crediti.join('<br>')}</div></details>`;
 
 // ------------------------------------------------------------ coordinate
 // Nei dati: x verso est, y verso nord, in metri, dall'angolo sud-ovest; quote vere (m s.l.m.).
@@ -2198,20 +2205,21 @@ function apriScheda(k) {
     return x;
   };
   const chiudi = el('button', 'chiudi', '×');
-  chiudi.setAttribute('aria-label', 'Chiudi la scheda');
+  chiudi.setAttribute('aria-label', tr('Chiudi la scheda', 'Close the card'));
   chiudi.addEventListener('click', chiudiScheda);
   scheda.replaceChildren(chiudi, el('h2', '', s.nome));
   const sotto = [s.tipo, s.anni, s.autori].filter(Boolean).join(' · ');
   if (sotto) scheda.append(el('div', 'sotto', sotto));
+  if (!IN_ITALIANO()) scheda.append(el('div', 'sotto', 'This card is in Italian for now.'));
   if (s.testo) scheda.append(el('p', '', s.testo));
   if (s.curiosita) {
     const p = el('p', 'curiosita');
-    p.append(el('b', '', 'Lo sapevi? '), document.createTextNode(s.curiosita));
+    p.append(el('b', '', tr('Lo sapevi? ', 'Did you know? ')), document.createTextNode(s.curiosita));
     scheda.append(p);
   }
   const fonti = (s.fonti || []).filter((f) => /^https?:\/\//.test(f.url || ''));
   if (fonti.length) {
-    const f = el('div', 'fonti', 'Fonti: ');
+    const f = el('div', 'fonti', tr('Fonti: ', 'Sources: '));
     fonti.forEach((x, i) => {
       if (i) f.append(' · ');
       const a = el('a', '', x.titolo || x.url);
@@ -2224,6 +2232,7 @@ function apriScheda(k) {
   scheda.scrollTop = 0;
   schedaAperta = k;
 }
+addEventListener('lingua', () => { if (schedaAperta) apriScheda(schedaAperta); });
 function chiudiScheda() { scheda.hidden = true; schedaAperta = 0; }
 bottoneInfo.addEventListener('click', () => apriScheda(Number(etichetta.dataset.luogo)));
 addEventListener('keydown', (e) => { if (e.key === 'Escape') { chiudiScheda(); scegli(0); } });
@@ -2291,7 +2300,7 @@ function creaSegni() {
     b.className = 'segno';
     b.hidden = true;
     b.style.backgroundImage = `url(${immagineSegno})`;
-    b.setAttribute('aria-label', l.scheda ? `${l.nome}: scheda` : l.nome);
+    b.setAttribute('aria-label', l.scheda ? `${l.nome}: ${tr('scheda', 'card')}` : l.nome);
     b.addEventListener('pointerenter', (e) => { if (e.pointerType === 'mouse' && sopra !== k) { sopra = k; aggiornaAccesi(); } });
     b.addEventListener('pointerleave', (e) => { if (e.pointerType === 'mouse' && sopra === k) { sopra = 0; aggiornaAccesi(); } });
     b.addEventListener('click', () => {
@@ -3035,7 +3044,7 @@ function impostaNotte(si) {
   scenaFinale.background.set(si ? CIELO_NOTTE_PAGINA : CIELO_GIORNO);
   document.documentElement.style.setProperty('--cielo', si ? CIELO_NOTTE_PAGINA : CIELO_GIORNO);
   const b = document.getElementById('tasto-notte');
-  if (b) { b.textContent = si ? 'Giorno' : 'Notte'; b.setAttribute('aria-pressed', si ? 'true' : 'false'); }
+  if (b) { b.textContent = si ? tr('Giorno', 'Day') : tr('Notte', 'Night'); b.setAttribute('aria-pressed', si ? 'true' : 'false'); }
   daRidisegnare = 3;
 }
 {

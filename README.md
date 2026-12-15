@@ -1,97 +1,114 @@
 # Torino Isometric
 
-**Tutta Torino in 3D, vista dall'alto come in un videogioco isometrico, dentro il browser.** Palazzi, strade, parchi, il Po, gli alberi, i tram: la città è costruita da dati pubblici, e i monumenti sono modellati uno per uno.
+**The whole city of Turin, Italy, as a 3D isometric-style map in your browser.** Buildings, streets, parks, the river Po, trees, trams: the city is built from public data, and the landmarks are modelled one by one.
 
-> 🚧 **Lavoro in corso (work in progress).** La mappa si può già esplorare tutta, ma ci sono errori e mancano cose che voglio aggiungere. Più sotto c'è l'elenco onesto di cosa c'è e cosa manca.
+> 🚧 **Work in progress.** You can already explore the whole map, but there are mistakes and there are things I still want to add. See the honest list below.
 
-### [▶ Apri la mappa](https://lorihubgit.github.io/torino-isometric/)
+### [▶ Open the map](https://lorihubgit.github.io/torino-isometric/)
 
-English version: [README.en.md](README.en.md)
+🇮🇹 Versione italiana: [README.it.md](README.it.md)
 
-![Il centro di Torino visto dall'alto, con il Teatro Regio e i Giardini Reali](docs/anteprima.png)
+![Central Turin from above, with the Mole Antonelliana, the Teatro Regio and the Royal Gardens](docs/anteprima.png)
 
-| La Mole Antonelliana | Il centro di notte |
+| The Mole Antonelliana | The centre at night |
 |---|---|
-| ![La Mole Antonelliana tra i palazzi](immagini/mole.png) | ![Il centro di Torino di notte, con finestre e lampioni accesi](immagini/notte.png) |
+| ![The Mole Antonelliana among the buildings](immagini/mole.png) | ![Central Turin at night, with the Mole Antonelliana lit up](immagini/notte.png) |
 
-## Cosa puoi fare
+## What you can do
 
-- **Esplorare**: trascina per spostarti, usa la rotella (o due dita) per lo zoom, il tasto destro per girare la vista.
-- **Scoprire i luoghi**: le "i" gialle segnano 66 luoghi. Un clic apre la scheda con la sua storia.
-- **Accendere la notte**: il tasto "Notte" accende finestre, lampioni e monumenti.
-- **Guardare i mezzi**: tram e bus girano per la città seguendo gli orari GTT.
+- **Explore**: drag to move, use the wheel (or two fingers) to zoom, right-drag to rotate.
+- **Discover places**: yellow "i" pins mark 66 places. Click one to open its card (in Italian for now).
+- **Switch on the night**: the "Night" button lights windows, street lamps and landmarks.
+- **Switch language**: the map opens in English; the "IT" button changes it to Italian.
+- **Watch the traffic**: trams and buses move on the GTT timetable.
 
-Al primo avvio la mappa scarica i dati della città: serve qualche secondo e un browser recente. Va meglio su un computer.
+The first visit downloads the city data: it takes a few seconds and a recent browser. It works best on a computer.
 
-## Come è fatta
+## How it is made
 
-L'immagine non è disegnata a mano e non la genera un'IA: è una vera scena 3D, che il tuo browser costruisce con i dati e disegna con pochi colori e i bordi scuri.
+The picture is not hand-drawn and not AI-generated. It is a real 3D scene that your browser builds from the data and draws with few colours and dark outlines.
 
-- **Circa 118.000 edifici**, con la forma e l'altezza della carta tecnica del Comune.
-- **Circa 680.000 alberi**: dal censimento del Comune e dalle foto aeree; nei boschi e nei giardini alberati sono messi dal programma.
-- **Il terreno vero**, con la collina e le rive del Po, dai dati della Regione Piemonte.
-- **Strisce, semafori e binari** da OpenStreetMap.
-- **Monumenti** ricostruiti guardando foto e misure. Sono interpretazioni, non rilievi.
+- **About 118,000 buildings**, with shape and height from the City's technical map.
+- **About 680,000 trees**, from the City's tree census and aerial photos; in woods and wooded gardens they are placed by the program.
+- **Real terrain**, with the hills and the river banks, from Piedmont Region data.
+- **Crossings, traffic lights and tracks** from OpenStreetMap.
+- **Landmarks** rebuilt from photos and measurements. They are interpretations, not surveys.
 
-Alcune cose sono verosimili, non vere: le auto parcheggiate, le finestre dei palazzi comuni, i dettagli dei tetti e gran parte dei lampioni li mette il programma.
+Some things are plausible, not real: parked cars, windows of ordinary buildings, roof details and most street lamps are placed by the program.
 
-## A che punto è
+## Where it stands
 
-**C'è già**
-- Tutto il Comune di Torino, dal centro alla periferia.
-- 66 luoghi con la loro scheda.
-- Il giorno e la notte.
-- Tram e bus, simulati sugli orari di un giorno feriale.
+**Already there**
+- The whole municipality of Turin, from the centre to the outskirts.
+- 66 places with their own card.
+- Day and night.
+- Trams and buses, simulated on a weekday timetable.
 
-**Da migliorare**
-- In alcune zone industriali mancano dei capannoni.
-- Qualche strada in pendenza e qualche sottopasso hanno ancora difetti.
-- La mappa può rallentare quando ci si sposta in fretta, soprattutto sui telefoni.
+**To be improved**
+- Some industrial areas are missing a few sheds.
+- Some sloping roads and underpasses still have flaws.
+- The map can slow down when you move fast, especially on phones.
 
-**Vorrei aggiungere**
-- Tram e bus in diretta, con la posizione reale.
-- Una città più animata, a partire dal fiume.
-- Altri monumenti fatti a mano.
+**What I would like to add**
+- Live trams and buses, at their real position.
+- A more animated city, starting with the river.
+- More hand-built landmarks.
 
-Hai visto un errore? Apri una [segnalazione](https://github.com/LoriHubGit/torino-isometric/issues): basta dire dov'è e cosa non va.
+Found a mistake? Open an [issue](https://github.com/LoriHubGit/torino-isometric/issues): just say where it is and what is wrong.
 
-## Chi l'ha fatta e come
+## Who made it and how
 
-È un progetto di **Lorenzo Atzeni**. Il codice è stato scritto con agenti di intelligenza artificiale (Claude Code), diretti da me: ho scelto cosa costruire e ho corretto il risultato guardando la mappa. Per i monumenti ho usato anche un modello che confronta le immagini della mappa con le foto vere.
+A project by **Lorenzo Atzeni**. The code was written with AI coding agents (Claude Code) under my direction: I chose what to build and corrected the result by looking at the map.
 
-L'idea viene da [Isometric Warsaw](https://bedirhanyildirim.com/pixel-art-map-of-warsaw/) di Bedirhan Yıldırım. Il suo codice non è pubblico e qui non è stato usato.
+The idea comes from [Isometric Warsaw](https://bedirhanyildirim.com/pixel-art-map-of-warsaw/) by Bedirhan Yıldırım. His code is not public and was not used here.
 
-## Per chi vuole guardare il codice
+### What Jev was useful for, and what it was not
 
-Per provarla sul tuo computer servono Python e una connessione a internet:
+[Jev](https://typesafe.ai) is a decision model by TypeSafe: instead of writing text, it answers precise questions with a score. I used it to compare pictures of the map with aerial photos and real photos. All the checks together cost less than one dollar.
+
+**Where it helped: finding where to look.** In November it scored 113 places in the city centre, and AI agents inspected the 10 worst. Behind those bad scores there were real mistakes:
+
+- a whole layer of the City's map had never been loaded: 1,477 garages and small buildings were missing;
+- the piers of the Vittorio Emanuele I bridge stood in the river, about 70 metres away from the bridge;
+- many tiled roofs were painted grey, like slate.
+
+A week later it flagged 17 landmarks. Three were really wrong (Porta Nuova station, the twin churches of Piazza San Carlo, the towers of Palazzo Madama) and were rebuilt or corrected.
+
+**Where it did not help: saying that something is well made.** We measured it on 24 landmarks outside the centre: Claude, looking at the pictures, had found a defect in 10 of them, and Jev flagged only 2 of those. It also raises many false alarms: of those 17 landmarks, 9 were fine and 5 were unclear. So a good score means "it looks like the right building", not "it is accurate". The base of our first Mole Antonelliana was wrong and still passed the final check; a person noticed it.
+
+In short: Jev is good for choosing where to look first in a big map. The final judgement needs measurements, real photos and human eyes.
+
+## For those who want to look at the code
+
+To run it on your computer you need Python and an internet connection:
 
 ```
 cd docs
 python -m http.server 8000
 ```
 
-Poi apri http://localhost:8000/. Non basta un doppio clic su `index.html`: il browser bloccherebbe i dati.
+Then open http://localhost:8000/. Double-clicking `index.html` is not enough: the browser would block the data.
 
-| Cartella | Cosa contiene |
+| Folder | What it contains |
 |---|---|
-| `docs/` | La mappa pubblicata: `main.js` costruisce la scena con [three.js](https://threejs.org), i file `mon-*.js` sono i monumenti |
-| `docs/data/` | I dati già pronti, divisi in quadrati da 1 km |
-| `scripts/` | I programmi Python che hanno preparato i dati |
-| `ricerca/` | I testi delle schede dei luoghi |
+| `docs/` | The published map: `main.js` builds the scene with [three.js](https://threejs.org), the `mon-*.js` files are the landmarks |
+| `docs/data/` | The ready-made data, in 1 km squares |
+| `scripts/` | The Python programs that prepared the data |
+| `ricerca/` | The texts of the place cards (Italian) |
 
-Gli script mostrano come sono nati i dati, ma non c'è un comando unico che rifà tutto: i file originali vanno scaricati dalle fonti.
+The scripts show how the data was made, but there is no single command that rebuilds everything: the original files must be downloaded from the sources.
 
-## Licenze
+## Licences
 
-Codice e dati hanno regole diverse.
+Code and data follow different rules.
 
-| Cosa | Licenza |
+| What | Licence |
 |---|---|
-| Codice (`docs/*.js`, `docs/index.html`, `scripts/`) | [MIT](LICENSE): puoi usarlo e modificarlo, lasciando il mio nome |
-| Dati della mappa (`docs/data/`) | [ODbL 1.0](https://opendatacommons.org/licenses/odbl/1-0/) per la parte OpenStreetMap, [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/deed.it) per Comune di Torino e Regione Piemonte |
-| Percorsi dei tram (`docs/data/mezzi-tram/`) | ODbL 1.0 |
-| Dati GTT (`docs/data/gtt/`) | **Solo uso non commerciale**, citando la fonte |
+| Code (`docs/*.js`, `docs/index.html`, `scripts/`) | [MIT](LICENSE): use it and change it, keeping my name |
+| Map data (`docs/data/`) | [ODbL 1.0](https://opendatacommons.org/licenses/odbl/1-0/) for the OpenStreetMap part, [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) for the City of Turin and the Piedmont Region |
+| Tram routes (`docs/data/mezzi-tram/`) | ODbL 1.0 |
+| GTT data (`docs/data/gtt/`) | **Non-commercial use only**, with attribution |
 
-I dettagli sono in [DATI-LICENZE.md](DATI-LICENZE.md), le fonti con i link in [FONTI.md](FONTI.md).
+Details are in [DATI-LICENZE.md](DATI-LICENZE.md), sources with links in [FONTI.md](FONTI.md) (Italian).
 
-Progetto personale e non ufficiale, senza pubblicità e senza parti a pagamento. Non è approvato dal Comune di Torino, dalla Regione Piemonte né da GTT.
+A personal, unofficial project, with no ads and no paid features. Not endorsed by the City of Turin, the Piedmont Region or GTT.

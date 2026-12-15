@@ -173,13 +173,23 @@ export const MONUMENTI = [
     //    verificato), più stretto di 6-8 m tra 54 e 71 m: è in archivio/2026-11-16_misure_monumenti/.
     nome: 'Mole Antonelliana',
     costruisci(t) {
-      const { THREE, cerca, pianta, metti, tornio, scatola, prisma, nascosti, lati, lesene, sagoma, archetto, disco, LISCIO } = t;
+      const { THREE, cerca, pianta, metti, tornio, scatola, prisma, nascosti, lati, lesene, sagoma, archetto, disco, padiglione, LISCIO } = t;
       const lista = cerca('MOLE ANTONELLIANA');
       if (!lista.length) return false;
       const [e, i] = lista[0];
       nascosti.add(i);
       const p = pianta(lista);
       const z0 = suolo(t, e), R2 = Math.SQRT2;
+      // 14/12/2026 (Lorenzo: «citazione omessa»): il corpo era un blocco solo fino a 38 m, con gli avancorpi
+      // alti quanto il colonnato. Le foto vere mostrano tre scalini. Pianta dalla carta del Comune (assi a 61,4 gradi; u lungo la
+      // facciata, v verso via Montebello, in metri dal centro del corpo): corpo 39,6 x 39,8; due ali dietro, 12,95 di fronte e
+      // 5,5 di sporgenza; portico davanti 28,9 x 3,8 con sei appoggi. Il centro è quello del corpo, non dell'impronta con il
+      // portico: prima la cupola stava 2,15 m troppo avanti. Quote (±1 m) da tre foto di Commons: Gabinio 049B10 e 049B12
+      // (CC BY 3.0 it), "from Piazza Statuto" (Vale maio): fascia a 13 m, gronda a 22,5 m, muro del piano rientrato dove finisce
+      // il tetto basso (circa 26,5 m sulle ali), base delle colonne a 32,1 m, gronda alta a 38,3 m.
+      p.ang = (61.4 * Math.PI) / 180;
+      p.cx += 2.15 * Math.sin(p.ang); p.cy -= 2.15 * Math.cos(p.ang);
+      const Q = (u, v) => [p.cx + u * Math.cos(p.ang) - v * Math.sin(p.ang), p.cy + u * Math.sin(p.ang) + v * Math.cos(p.ang)];
       // Ritocco del 21/11/2026: dal tetto del corpo in su tutto segue le misure prese sulla stessa foto dritta da Piazza Statuto
       // (Vale maio, CC BY-SA 3.0; scala 13,78 pixel per metro tra la stella a 167,5 m e la terrazza a 85,85 m: ±1 m; i ritagli
       // con il righello sono descritti in ricerca/blocco_21-11/ritocchi.md). Prima: scatolone di 39,5 m fino a 45,4 m, tempietto
@@ -196,8 +206,38 @@ export const MONUMENTI = [
         }
       };
       const ARDESIA_M = '#5f6168', OMBRA = '#4f5158', CHIARA = '#e9dfc6';
-      prisma(e, z0 - 0.5, 38.8, '#d8cfba', { piano: 8.2 });
-      metti(tornio([[(39.5 / 2) * R2, 0], [(33.4 / 2) * R2, 2.0], [0.001, 2.0]], 4, Math.PI / 4), ARDESIA_M, p.cx, p.cy, z0 + 38.3, p.ang);
+      const PIETRA_C = '#d8cfba';
+      // 1) corpo basso con le ali e il portico, fino alla gronda di 22,5 m
+      prisma(e, z0 - 0.5, 22.4, PIETRA_C, { piano: 7.4 });
+      // uno strato (fascia o cornice) che segue corpo, ali e portico, sporgente di s
+      const strato = (z, h, s, col) => {
+        for (const [ua, ub, va, vb] of [[-19.8, 19.8, -19.65, 20.15], [-25.3, 25.3, -19.65, -6.7], [-14.4, 14.5, 10, 23.95]]) {
+          metti(scatola(ub - ua + 2 * s, h, vb - va + 2 * s), col, ...Q((ua + ub) / 2, (va + vb) / 2), z0 + z, p.ang, LISCIO);
+        }
+      };
+      strato(13.0, 0.5, 0.2, CHIARA);
+      strato(21.7, 0.8, 0.55, CHIARA);
+      // portico: cinque vani scuri e sei colonne fino alla fascia
+      for (let k = 0; k < 6; k++) {
+        const u = -13.5 + k * 5.35;
+        if (k < 5) metti(scatola(3.7, 11.2, 0.3), OMBRA, ...Q(u + 2.68, 23.2), z0 + 0.6, p.ang, LISCIO);
+        metti(tornio([[0.95, 0], [0.95, 0.5], [0.72, 0.7], [0.64, 11.4], [0.95, 12.1], [0.95, 12.6]], 8), CHIARA, ...Q(u, 23.6), z0 + 0.4, 0, LISCIO);
+      }
+      // tetti bassi di lastre: attorno al corpo, sulle due ali (un padiglione solo, che passa sotto il piano rientrato), sul portico
+      metti(tornio([[20.4 * R2, 0], [18.6 * R2, 1.3], [0.001, 1.3]], 4, Math.PI / 4), ARDESIA_M, ...Q(0, 0.25), z0 + 22.5, p.ang);
+      padiglione(...Q(0, -13.18), z0 + 22.5, { lu: 51.8, lv: 14.15, h: 4, col: ARDESIA_M, ang: p.ang });
+      padiglione(...Q(0.05, 18), z0 + 22.5, { lu: 30.1, lv: 13, h: 3.7, col: ARDESIA_M, ang: p.ang });
+      // 2) piano rientrato, largo 37,3 m: muro liscio con le lesene, poi il loggiato con diciotto colonne per lato
+      metti(scatola(37.3, 10.1, 37.3), PIETRA_C, p.cx, p.cy, z0 + 22, p.ang, LISCIO);
+      metti(scatola(37.9, 0.5, 37.9), CHIARA, p.cx, p.cy, z0 + 31.7, p.ang, LISCIO);
+      metti(scatola(33.6, 5.4, 33.6), '#a89f8c', p.cx, p.cy, z0 + 32.2, p.ang, LISCIO);
+      for (let k = 0; k < 18; k++) {
+        const u = -18.2 + (k * 36.4) / 17;
+        suiLati(37.2, 0.62, 5.4, 0.62, 32.2, CHIARA, u);
+        suiLati(37.6, 0.6, 4.2, 0.3, 27.3, CHIARA, u);
+      }
+      metti(scatola(38.4, 1.1, 38.4), CHIARA, p.cx, p.cy, z0 + 37.4, p.ang, LISCIO);
+      metti(tornio([[(39.2 / 2) * R2, 0], [(33.4 / 2) * R2, 2.0], [0.001, 2.0]], 4, Math.PI / 4), ARDESIA_M, p.cx, p.cy, z0 + 38.5, p.ang);
       metti(scatola(32.7, 7.4, 32.7), PIETRA, p.cx, p.cy, z0 + 40.3, p.ang, LISCIO);
       metti(scatola(33.7, 0.8, 33.7), CHIARA, p.cx, p.cy, z0 + 47.7, p.ang, LISCIO);
       for (const l of lati(quadrato(32.7 / 2))) {

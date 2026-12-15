@@ -1,19 +1,24 @@
 <!doctype html>
-<html lang="it">
+<html lang="en">
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Torino Isometric – Torino in 3D da dati pubblici</title>
-<meta name="description" content="Una mappa 3D di Torino in stile isometrico, costruita da dati pubblici: palazzi del Comune, alberi, strade, tram e bus sugli orari GTT, monumenti fatti a mano. Lavoro in corso.">
+<title>Torino Isometric – Turin in 3D from public data</title>
+<meta name="description" content="A 3D isometric-style map of Turin, Italy, built from public data: the city's buildings, trees, streets, trams and buses on the GTT timetable, hand-built landmarks. Work in progress.">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://lorihubgit.github.io/torino-isometric/">
 <link rel="canonical" href="https://lorihubgit.github.io/torino-isometric/">
-<meta property="og:title" content="Torino Isometric – Torino in 3D, da dati pubblici">
-<meta property="og:description" content="Mappa 3D di Torino in stile isometrico che gira nel browser: palazzi, alberi, strade, tram e bus sugli orari GTT, monumenti fatti a mano con la loro scheda, e la vista di notte. Lavoro in corso.">
+<meta property="og:title" content="Torino Isometric – Turin in 3D, from public data">
+<meta property="og:description" content="A 3D isometric-style map of Turin that runs in your browser: buildings, trees, streets, trams and buses on the GTT timetable, hand-built landmarks and a night view. Work in progress.">
 <meta property="og:image" content="https://lorihubgit.github.io/torino-isometric/anteprima.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="Il centro di Torino visto dall'alto, con il Teatro Regio e i Giardini Reali">
-<meta property="og:locale" content="it_IT">
+<meta property="og:image:alt" content="Central Turin from above, with the Mole Antonelliana, the Teatro Regio and the Royal Gardens">
+<meta property="og:locale" content="en_US">
+<meta property="og:locale:alternate" content="it_IT">
+<script>
+/* Lingua (14/12/2026): si parte in inglese; ?lang=it o il tasto IT mettono l'italiano, e il browser se lo ricorda. */
+(function () { var l = (/[?&]lang=(it|en)/.exec(location.search) || [])[1]; try { l = l || localStorage.getItem('torino-lingua'); } catch (e) {} document.documentElement.lang = l === 'it' ? 'it' : 'en'; })();
+</script>
 <meta name="twitter:card" content="summary_large_image">
 <meta name="claude:search" content="Mappa 3D di Torino in stile isometrico, vista dall'alto di sbieco, da esplorare trascinando e ingrandendo. Palazzi, strade, Po, parchi e alberi da dati pubblici, monumenti fatti a mano con una scheda ciascuno, e la vista di notte. Simile a una mappa isometrica da videogioco.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -114,14 +119,15 @@
     border: 2px solid var(--bordo); padding: 5px 8px; box-shadow: 2px 2px 0 var(--ombra);
   }
   #tasto-notte:active { transform: translate(1px, 1px); box-shadow: 1px 1px 0 var(--ombra); }
+  html[lang="en"] [data-it], html[lang="it"] [data-en] { display: none; }
   /* Titolo, riquadro Info e messaggio d'errore (13/12/2026, per la pubblicazione) */
   #titolo .sotto { font-size: 11px; opacity: .85; margin-bottom: 6px; }
-  #tasto-info {
+  #tasto-info, #tasto-lingua {
     pointer-events: auto; cursor: pointer; margin-top: 6px; margin-left: 6px;
     font: 400 11px/1 var(--font-titolo); letter-spacing: .04em; color: var(--testo); background: transparent;
     border: 2px solid var(--testo); padding: 5px 8px; box-shadow: 2px 2px 0 var(--ombra);
   }
-  #tasto-info:active { transform: translate(1px, 1px); box-shadow: 1px 1px 0 var(--ombra); }
+  #tasto-info:active, #tasto-lingua:active { transform: translate(1px, 1px); box-shadow: 1px 1px 0 var(--ombra); }
   #info {
     pointer-events: auto; top: 50%; left: 50%; transform: translate(-50%, -50%);
     width: min(560px, calc(100% - 24px)); max-height: min(80vh, calc(100% - 24px)); overflow-y: auto;
@@ -142,7 +148,7 @@
   [hidden] { display: none !important; }
   @media (max-width: 600px) {
     #tasto-notte { padding: 8px 10px; } /* più grande per il dito */
-    #tasto-info { padding: 8px 10px; }
+    #tasto-info, #tasto-lingua { padding: 8px 10px; }
     .riquadro { font-size: 11px; padding: 6px 8px; }
     #crediti { font-size: 9px; }
     #scheda { left: calc(12px + env(safe-area-inset-left, 0px)); width: auto; max-height: 45vh; font-size: 12px; }
@@ -160,21 +166,37 @@
 <div id="mappa"></div>
 <div id="titolo" class="riquadro">
   <h1>TORINO ISOMETRIC</h1>
-  <div class="sotto">Torino in 3D, vista dall'alto · lavoro in corso</div>
+  <div class="sotto"><span data-en>Turin in 3D, from above · work in progress</span><span data-it>Torino in 3D, vista dall'alto · lavoro in corso</span></div>
   <div id="aiuto"></div>
-  <button id="tasto-notte" type="button" aria-pressed="false">Notte</button><button id="tasto-info" type="button" aria-haspopup="dialog">Info</button>
+  <button id="tasto-notte" type="button" aria-pressed="false">Night</button><button id="tasto-info" type="button" aria-haspopup="dialog">Info</button><button id="tasto-lingua" type="button">IT</button>
 </div>
-<div id="info" class="riquadro" hidden role="dialog" aria-label="Informazioni su Torino Isometric">
-  <button class="chiudi" type="button" aria-label="Chiudi">×</button>
+<div id="info" class="riquadro" hidden role="dialog" aria-label="About Torino Isometric">
+  <button class="chiudi" type="button" aria-label="Close">×</button>
   <h2>Torino Isometric</h2>
+  <div data-en>
+  <p>A 3D isometric-style map of Turin that runs in your browser. It is a work in progress: expect mistakes and gaps.</p>
+  <p>Buildings, streets, trees and parks come from public data (City of Turin, Piedmont Region, OpenStreetMap). Landmarks with a yellow <b>i</b> are rebuilt by hand from photos and measurements: they are interpretations, not official surveys. Trams and buses move on the GTT timetable: simulated, not live. The place cards are in Italian for now.</p>
+  <p>The pictures are not AI-generated: your browser builds the 3D scene from the data. The code was written with AI agents (Claude Code), directed and checked by Lorenzo Atzeni. <a href="https://typesafe.ai" target="_blank" rel="noopener">Jev</a>, a decision model by TypeSafe, helped find where the map was wrong, by comparing it with aerial and real photos. Unofficial project, not endorsed by the City of Turin, the Piedmont Region or GTT.</p>
+  <p>The idea comes from <a href="https://bedirhanyildirim.com/pixel-art-map-of-warsaw/" target="_blank" rel="noopener">Isometric Warsaw</a> by Bedirhan Yıldırım. His code is not public and was not used here.</p>
+  <p>Code, licences and bug reports: <a href="https://github.com/LoriHubGit/torino-isometric" target="_blank" rel="noopener">github.com/LoriHubGit/torino-isometric</a></p>
+  <h3>Sources</h3>
+  <ul>
+    <li>Buildings, streets, pavements, parks, water, trees, aerial photo: <a href="https://geoportale.comune.torino.it" target="_blank" rel="noopener">Comune di Torino</a>, <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener">CC BY 4.0</a>. Processed by us (roofs, colours, windows and other details are computed or invented, and declared as such).</li>
+    <li>Terrain (5 m DTM), AGEA 2024 aerial photo, reference heights: <a href="https://www.geoportale.piemonte.it" target="_blank" rel="noopener">Regione Piemonte</a>, <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener">CC BY 4.0</a>. Processed by us.</li>
+    <li>Crossings, traffic lights, street lamps, tracks and more: © <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap contributors</a>, ODbL licence.</li>
+    <li>Stops, lines and timetables of trams and buses: Data source: GTT S.p.A. – Gruppo Torinese Trasporti (<a href="https://www.gtt.to.it" target="_blank" rel="noopener">www.gtt.to.it</a>), non-commercial use only. Vehicles are simulated from a weekday timetable.</li>
+    <li>Street lamps missing from OpenStreetMap: placed by the program along the streets.</li>
+    <li>Place cards: our own texts; facts come from it.wikipedia and MuseoTorino (the source is on each card).</li>
+    <li>Software and fonts: <a href="https://threejs.org" target="_blank" rel="noopener">three.js</a> (MIT licence, © three.js authors); Silkscreen font by Jason Kottke (<a href="https://fonts.google.com/specimen/Silkscreen" target="_blank" rel="noopener">SIL OFL 1.1 licence</a>).</li>
+  </ul>
+  </div>
+  <div data-it>
   <p>Una mappa 3D di Torino in stile isometrico, che gira nel browser. È un lavoro in corso: ci sono errori e cose che mancano.</p>
   <p>Palazzi, strade, alberi e parchi vengono da dati pubblici (Comune di Torino, Regione Piemonte, OpenStreetMap). I monumenti con la <b>i</b> gialla sono ricostruiti a mano guardando foto e misure: sono interpretazioni, non rilievi ufficiali. Tram e bus si muovono sugli orari GTT: sono simulati, non in diretta.</p>
-  <p>Le immagini non le disegna un'IA: la scena 3D è costruita dal tuo browser con i dati. Il codice è stato scritto con agenti di intelligenza artificiale (Claude Code) diretti e controllati da Lorenzo Atzeni. Progetto non ufficiale: non è approvato dal Comune di Torino, dalla Regione Piemonte né da GTT.</p>
+  <p>Le immagini non le disegna un'IA: la scena 3D è costruita dal tuo browser con i dati. Il codice è stato scritto con agenti di intelligenza artificiale (Claude Code) diretti e controllati da Lorenzo Atzeni. <a href="https://typesafe.ai" target="_blank" rel="noopener">Jev</a>, un modello di TypeSafe fatto per dare giudizi, ha aiutato a trovare dove la mappa era sbagliata, confrontandola con foto aeree e foto vere. Progetto non ufficiale: non è approvato dal Comune di Torino, dalla Regione Piemonte né da GTT.</p>
   <p>L'idea viene da <a href="https://bedirhanyildirim.com/pixel-art-map-of-warsaw/" target="_blank" rel="noopener">Isometric Warsaw</a> di Bedirhan Yıldırım. Il suo codice non è pubblico e qui non è stato usato.</p>
   <p>Codice, licenze e segnalazioni di errori: <a href="https://github.com/LoriHubGit/torino-isometric" target="_blank" rel="noopener">github.com/LoriHubGit/torino-isometric</a></p>
-  <hr>
-  <p lang="en"><b>Torino Isometric</b> is a 3D isometric-style map of Turin that runs in your browser. Work in progress: expect mistakes and gaps. Buildings, streets and trees come from open data (City of Turin, Piedmont Region, OpenStreetMap). Landmarks with a yellow <b>i</b> are hand-built interpretations from photos and measurements, not official surveys. Trams and buses move on the official GTT timetable: simulated, not live. The pictures are not AI-generated: your browser builds the 3D scene from the data. The code was written with AI agents (Claude Code), directed and checked by Lorenzo Atzeni. Unofficial project, not endorsed by the City of Turin, the Piedmont Region or GTT. The idea comes from <a href="https://bedirhanyildirim.com/pixel-art-map-of-warsaw/" target="_blank" rel="noopener">Isometric Warsaw</a> by Bedirhan Yıldırım; his code is not public and was not used.</p>
-  <h3>Fonti · Sources</h3>
+  <h3>Fonti</h3>
   <ul>
     <li>Edifici, strade, marciapiedi, verde, acqua, alberi, foto aerea: <a href="https://geoportale.comune.torino.it" target="_blank" rel="noopener">Comune di Torino</a>, <a href="https://creativecommons.org/licenses/by/4.0/deed.it" target="_blank" rel="noopener">CC BY 4.0</a>. Elaborati da noi (tetti, colori, finestre, dettagli calcolati o inventati e dichiarati).</li>
     <li>Terreno (DTM 5 m), foto aerea AGEA 2024, altezze di controllo: <a href="https://www.geoportale.piemonte.it" target="_blank" rel="noopener">Regione Piemonte</a>, <a href="https://creativecommons.org/licenses/by/4.0/deed.it" target="_blank" rel="noopener">CC BY 4.0</a>. Elaborati da noi.</li>
@@ -184,31 +206,45 @@
     <li>Schede dei luoghi: testi nostri; i fatti vengono da it.wikipedia e MuseoTorino (la fonte è in ogni scheda).</li>
     <li>Programmi e caratteri: <a href="https://threejs.org" target="_blank" rel="noopener">three.js</a> (licenza MIT, © three.js authors); carattere Silkscreen di Jason Kottke (<a href="https://fonts.google.com/specimen/Silkscreen" target="_blank" rel="noopener">licenza SIL OFL 1.1</a>).</li>
   </ul>
+  </div>
 </div>
 <div id="crediti" class="riquadro"></div>
-<div id="stato" class="riquadro">Sto costruendo Torino… (la prima volta ci vuole qualche secondo)</div>
-<div id="etichetta" class="riquadro" hidden><span class="nome"></span><button class="info" type="button" aria-label="Scheda del luogo">i</button></div>
+<div id="stato" class="riquadro"><span data-en>Building Turin… (the first time takes a few seconds)</span><span data-it>Sto costruendo Torino… (la prima volta ci vuole qualche secondo)</span></div>
+<div id="etichetta" class="riquadro" hidden><span class="nome"></span><button class="info" type="button" aria-label="Place card">i</button></div>
 <div id="suggerimento" class="riquadro" hidden></div>
-<div id="scheda" class="riquadro" hidden role="dialog" aria-label="Scheda del luogo"></div>
+<div id="scheda" class="riquadro" hidden role="dialog" aria-label="Place card"></div>
 <script>
 /* Info, e messaggio se il caricamento fallisce (13/12/2026). Script semplice, separato da main.js: non lo tocca. */
 (function () {
+  function IT() { return document.documentElement.lang === 'it'; }
+  var lingua = document.getElementById('tasto-lingua');
+  function scritte() {
+    lingua.textContent = IT() ? 'EN' : 'IT'; lingua.setAttribute('aria-label', IT() ? 'Switch to English' : 'Passa all\'italiano');
+    var n = document.getElementById('tasto-notte'), acceso = n.getAttribute('aria-pressed') === 'true';
+    n.textContent = IT() ? (acceso ? 'Giorno' : 'Notte') : (acceso ? 'Day' : 'Night');
+  }
+  lingua.addEventListener('click', function () {
+    document.documentElement.lang = IT() ? 'en' : 'it';
+    try { localStorage.setItem('torino-lingua', document.documentElement.lang); } catch (e) {}
+    scritte(); window.dispatchEvent(new Event('lingua'));
+  });
+  scritte();
   var info = document.getElementById('info'), tasto = document.getElementById('tasto-info');
   function apri(v) { info.hidden = !v; if (v) info.scrollTop = 0; }
   tasto.addEventListener('click', function () { apri(info.hidden); });
   info.querySelector('.chiudi').addEventListener('click', function () { apri(false); });
   window.addEventListener('keydown', function (e) { if (e.key === 'Escape' && !info.hidden) apri(false); });
   function errore(t) { var s = document.getElementById('stato'); if (s && !s.classList.contains('errore')) { s.classList.add('errore'); s.textContent = t; } }
-  var NO_WEBGL = 'Non riesco a mostrare la mappa. Serve un browser recente con WebGL (Chrome, Safari, Firefox aggiornati). Su telefono, prova a chiudere altre schede.';
+  var NO_WEBGL = IT() ? 'Non riesco a mostrare la mappa. Serve un browser recente con WebGL (Chrome, Safari, Firefox aggiornati). Su telefono, prova a chiudere altre schede.' : 'The map cannot be shown. It needs a recent browser with WebGL (up-to-date Chrome, Safari or Firefox). On a phone, try closing other tabs.';
   var c = document.createElement('canvas'), g = null;
   try { g = c.getContext('webgl2'); } catch (e) {}
   if (!g) errore(NO_WEBGL);
   else { var x = g.getExtension('WEBGL_lose_context'); if (x) x.loseContext(); }
   // un errore prima che la mappa sia pronta (main.js toglie #stato a fine caricamento): il riquadro non resta fermo per sempre
-  var GUASTO = 'Qualcosa è andato storto nel caricamento. Controlla la connessione e riprova ad aprire la pagina; se continua, serve un browser recente (Chrome, Safari, Firefox aggiornati).';
+  var GUASTO = IT() ? 'Qualcosa è andato storto nel caricamento. Controlla la connessione e riprova ad aprire la pagina; se continua, serve un browser recente (Chrome, Safari, Firefox aggiornati).' : 'Something went wrong while loading. Check your connection and open the page again; if it keeps happening, you need a recent browser (up-to-date Chrome, Safari or Firefox).';
   window.addEventListener('error', function (e) { if (document.getElementById('stato') && (e.target === window || (e.target && e.target.tagName === 'SCRIPT'))) errore(GUASTO); }, true);
   window.addEventListener('unhandledrejection', function () { errore(GUASTO); });
-  setTimeout(function () { var s = document.getElementById('stato'); if (s && !s.classList.contains('errore')) s.textContent = 'Ci sta mettendo più del solito. Controlla la connessione o riprova.'; }, 20000);
+  setTimeout(function () { var s = document.getElementById('stato'); if (s && !s.classList.contains('errore')) s.textContent = IT() ? 'Ci sta mettendo più del solito. Controlla la connessione o riprova.' : 'This is taking longer than usual. Check your connection or try again.'; }, 20000);
 })();
 </script>
 <script type="module" src="main.js"></script>

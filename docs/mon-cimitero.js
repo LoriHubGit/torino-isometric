@@ -23,7 +23,7 @@
 //   casa destra (885) u -10,4..4,1 v -28,4..-19,2 gronda 9,05 m; annesso (893) v -38,3..-33,0 gronda 4,9 m
 // Stime dalle foto: altezza di colonne, cornici, frontone, arcate (5,2 m), larghezza delle arcate, tetti, colori, finestre.
 //
-// 05/12/2026: INTERNO DEL CIMITERO. il giudice automatico ha segnalato "mancano palazzi": dietro l'ingresso il vero cimitero e' pieno di
+// 05/12/2026: INTERNO DEL CIMITERO. Il giudice (Jev) ha segnalato "mancano palazzi": dietro l'ingresso il vero cimitero e' pieno di
 // cappelle di famiglia e file di tombe basse. Dedotto dal confronto tra la foto aerea 2018 e i dati: nella carta del Comune il "sentiero"
 // e' una macchia unica (viali e piazzale) con tanti BUCHI, e i buchi sono esattamente i campi con le tombe della foto aerea (strisce lungo
 // il viale a nord-est, blocchi di cappelle a sud-est). I buchi (CAMPI), i prati/boschetti (ESCLUSI) e gli alberi vicini (ALBERI_CAMPI) sono

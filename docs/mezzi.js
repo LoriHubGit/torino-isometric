@@ -278,8 +278,8 @@ export function aggiungiMezzi({ THREE, scena, camera, tela, controlli, quota, cr
     }
     if (!meglio) { hover.hidden = true; return; }
     hLinea.textContent = (meglio.tipo === 0 ? 'Tram ' : 'Bus ') + meglio.linea;
-    hCap.textContent = 'verso ' + meglio.cap;
-    hNota.textContent = 'posizione simulata dagli orari GTT';
+    hCap.textContent = (document.documentElement.lang === 'it' ? 'verso ' : 'to ') + meglio.cap;
+    hNota.textContent = document.documentElement.lang === 'it' ? 'posizione simulata dagli orari GTT' : 'position simulated from the GTT timetable';
     hover.hidden = false;
     hover.style.left = '0'; hover.style.top = '0';
     hover.style.transform = `translate(${Math.min(innerWidth - 230, puntatore[0] + 14)}px, ${puntatore[1] + 16}px)`;
