@@ -29,4 +29,4 @@ Questo sito non ha pubblicità né funzioni a pagamento, e non le avrà finché 
 
 **Dati GTT in file propri**: `docs/data/gtt/` (nomi e linee delle fermate, orari, percorsi dei bus: 5731 pezzi di percorso) con le condizioni GTT; `docs/data/mezzi-tram/` (449 pezzi di percorso dei tram, appoggiati ai binari di OpenStreetMap: ODbL). I pali delle fermate (posizione corretta con banchine e marciapiedi) restano nei file ODbL: vedi sopra.
 
-Copia preparata il 14/12/2026.
+Copia preparata il 17/12/2026.

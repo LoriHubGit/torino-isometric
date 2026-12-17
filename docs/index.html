@@ -112,6 +112,29 @@
   .segno.piccolo { width: 13px; height: 15px; }
   .segno.piccolo::before { inset: -5px; }
   .segno:hover { filter: brightness(1.1); }
+  /* Nomi dei quartieri (17/12/2026): cartello a pixel appeso a un filo sopra il centro del quartiere. main.js mette
+     il punto a terra (transform) e la lunghezza del filo; il cartello ondeggia piano. Sotto gli spilli, senza clic. */
+  #quartieri { position: fixed; left: 0; top: 0; z-index: 0; pointer-events: none; transition: opacity .25s; }
+  .quartiere { position: fixed; left: 0; top: 0; width: 0; height: 0; }
+  .quartiere .piede { position: absolute; left: -4px; top: -4px; width: 8px; height: 8px; background: var(--oro);
+    border: 2px solid var(--bordo); box-sizing: border-box; transform: scaleY(.6) rotate(45deg); }
+  .quartiere .filo { position: absolute; left: -2px; bottom: 2px; width: 4px; box-sizing: border-box;
+    border-left: 1px solid var(--bordo); border-right: 1px solid var(--bordo);
+    background: repeating-linear-gradient(to bottom, var(--oro) 0 5px, var(--bordo) 5px 8px); }
+  .quartiere .galleggia { position: absolute; bottom: 0; left: 0; animation: ondeggia 3.4s ease-in-out infinite; animation-delay: var(--ritardo, 0s); }
+  .quartiere .cartello { position: absolute; bottom: var(--sopra, 0); left: 0; transform: translateX(-50%); }
+  .quartiere .cartello { display: flex; align-items: stretch; white-space: nowrap;
+    font: 400 13px/1 var(--font-titolo); letter-spacing: .06em; text-transform: uppercase;
+    background: var(--bordo); border: 2px solid var(--bordo); box-shadow: 3px 3px 0 var(--ombra), inset 0 0 0 1px rgba(255, 210, 122, .35); }
+  .quartiere .numero { background: var(--oro); color: var(--bordo); padding: 5px 5px 4px; font-size: 10px; display: flex; align-items: center; }
+  .quartiere .nome { color: var(--testo); padding: 5px 9px 4px 8px; }
+  .quartiere .cartello::after { content: ""; position: absolute; left: 50%; bottom: -6px; margin-left: -4px;
+    border: 4px solid transparent; border-top-color: var(--bordo); border-bottom: 0; }
+  @keyframes ondeggia { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-4px); } }
+  @media (prefers-reduced-motion: reduce) { .quartiere .galleggia { animation: none; } }
+  html.notte .quartiere .nome { color: var(--oro); text-shadow: 0 0 6px rgba(255, 210, 122, .55); }
+  html.notte .quartiere .cartello { box-shadow: 0 0 10px rgba(255, 196, 90, .35), 3px 3px 0 var(--ombra), inset 0 0 0 1px rgba(255, 210, 122, .5); }
+  html.notte .quartiere .filo { opacity: 1; }
   /* Notte (21/11/2026): il tasto sta dentro il riquadro del titolo; main.js gli cambia la scritta (Notte / Giorno). */
   #tasto-notte {
     pointer-events: auto; cursor: pointer; margin-top: 6px;
@@ -181,7 +204,7 @@
   <p>Code, licences and bug reports: <a href="https://github.com/LoriHubGit/torino-isometric" target="_blank" rel="noopener">github.com/LoriHubGit/torino-isometric</a></p>
   <h3>Sources</h3>
   <ul>
-    <li>Buildings, streets, pavements, parks, water, trees, aerial photo: <a href="https://geoportale.comune.torino.it" target="_blank" rel="noopener">Comune di Torino</a>, <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener">CC BY 4.0</a>. Processed by us (roofs, colours, windows and other details are computed or invented, and declared as such).</li>
+    <li>Buildings, streets, pavements, parks, water, trees, aerial photo, neighbourhood names and borders: <a href="https://geoportale.comune.torino.it" target="_blank" rel="noopener">Comune di Torino</a>, <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener">CC BY 4.0</a>. Processed by us (roofs, colours, windows and other details are computed or invented, and declared as such).</li>
     <li>Terrain (5 m DTM), AGEA 2024 aerial photo, reference heights: <a href="https://www.geoportale.piemonte.it" target="_blank" rel="noopener">Regione Piemonte</a>, <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener">CC BY 4.0</a>. Processed by us.</li>
     <li>Crossings, traffic lights, street lamps, tracks and more: © <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap contributors</a>, ODbL licence.</li>
     <li>Stops, lines and timetables of trams and buses: Data source: GTT S.p.A. – Gruppo Torinese Trasporti (<a href="https://www.gtt.to.it" target="_blank" rel="noopener">www.gtt.to.it</a>), non-commercial use only. Vehicles are simulated from a weekday timetable.</li>
@@ -198,7 +221,7 @@
   <p>Codice, licenze e segnalazioni di errori: <a href="https://github.com/LoriHubGit/torino-isometric" target="_blank" rel="noopener">github.com/LoriHubGit/torino-isometric</a></p>
   <h3>Fonti</h3>
   <ul>
-    <li>Edifici, strade, marciapiedi, verde, acqua, alberi, foto aerea: <a href="https://geoportale.comune.torino.it" target="_blank" rel="noopener">Comune di Torino</a>, <a href="https://creativecommons.org/licenses/by/4.0/deed.it" target="_blank" rel="noopener">CC BY 4.0</a>. Elaborati da noi (tetti, colori, finestre, dettagli calcolati o inventati e dichiarati).</li>
+    <li>Edifici, strade, marciapiedi, verde, acqua, alberi, foto aerea, nomi e confini dei quartieri: <a href="https://geoportale.comune.torino.it" target="_blank" rel="noopener">Comune di Torino</a>, <a href="https://creativecommons.org/licenses/by/4.0/deed.it" target="_blank" rel="noopener">CC BY 4.0</a>. Elaborati da noi (tetti, colori, finestre, dettagli calcolati o inventati e dichiarati).</li>
     <li>Terreno (DTM 5 m), foto aerea AGEA 2024, altezze di controllo: <a href="https://www.geoportale.piemonte.it" target="_blank" rel="noopener">Regione Piemonte</a>, <a href="https://creativecommons.org/licenses/by/4.0/deed.it" target="_blank" rel="noopener">CC BY 4.0</a>. Elaborati da noi.</li>
     <li>Strisce pedonali, semafori, lampioni, binari e altro: © <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap contributors</a>, licenza ODbL.</li>
     <li>Fermate, linee e orari di tram e bus: Data source: GTT S.p.A. – Gruppo Torinese Trasporti (<a href="https://www.gtt.to.it" target="_blank" rel="noopener">www.gtt.to.it</a>), solo uso non commerciale. I mezzi sono simulati dagli orari di un giorno feriale.</li>

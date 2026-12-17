@@ -33,6 +33,7 @@ The picture is not hand-drawn and not AI-generated. It is a real 3D scene that y
 - **Real terrain**, with the hills and the river banks, from Piedmont Region data.
 - **Crossings, traffic lights and tracks** from OpenStreetMap.
 - **Landmarks** rebuilt from photos and measurements. They are interpretations, not surveys.
+- **The 34 neighbourhoods** of the City: zoom out and their names float above them.
 
 Some things are plausible, not real: parked cars, windows of ordinary buildings, roof details and most street lamps are placed by the program.
 

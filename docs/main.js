@@ -7,6 +7,7 @@ import { aggiungiMonumenti } from './monumenti.js';
 import { MONUMENTI } from './monumenti-dati.js';
 import { sistemaPonte } from './mon-ponte.js';
 import { SPILLI } from './spilli-dati.js';
+import { QUARTIERI } from './quartieri-dati.js'; // 17/12/2026: nomi dei quartieri
 import { abbassaBanchina, abbassaBanchinaRete } from './mon-murazzi.js';
 import { SCHEDE } from './schede-dati.js';
 import { ORIGINE_MONDO, scartoArea, daMondo, unPuntoDentro } from './mondo.js';
@@ -2314,6 +2315,62 @@ function creaSegni() {
     segni.set(k, b);
   }
 }
+// ------------------------------------------------------------ nomi dei quartieri (17/12/2026)
+// Lorenzo: «citazione omessa». I 34 quartieri del Comune (web/quartieri-dati.js, da scripts/quartieri.py):
+// un cartello a pixel appeso a un filo, ALTO_QUARTIERE metri sopra il punto più interno del quartiere, sempre dritto
+// verso lo schermo. Compaiono allontanando lo zoom (da Q_INIZIO, pieni da Q_PIENO in giù). Se due si coprono resta il
+// quartiere più grande. Non prendono clic: sotto la mappa si trascina come prima. ?quartieri=0 (o ?segni=0) li toglie.
+const ALTO_QUARTIERE = 320; // metri sopra il terreno
+const Q_INIZIO = 0.8, Q_PIENO = 0.55; // zoom: sotto Q_INIZIO cominciano a comparire, sotto Q_PIENO si vedono del tutto
+const stratoQuartieri = document.createElement('div');
+stratoQuartieri.id = 'quartieri';
+stratoQuartieri.setAttribute('aria-hidden', 'true');
+stratoSegni.after(stratoQuartieri); // sopra gli spilli (non prendono clic: il clic arriva allo spillo sotto), sotto i riquadri
+const quartieri = (parametri.get('quartieri') === '0' || parametri.get('segni') === '0') ? [] : QUARTIERI
+  .map(([nome, E, N, quota, area, numero], i) => {
+    const el = document.createElement('div');
+    el.className = 'quartiere';
+    el.innerHTML = '<div class="galleggia"><div class="cartello"><span class="numero"></span><span class="nome"></span></div></div>'
+      + '<div class="filo"></div><div class="piede"></div>';
+    el.querySelector('.numero').textContent = String(numero).padStart(2, '0');
+    el.querySelector('.nome').textContent = nome;
+    el.style.setProperty('--ritardo', `${-((i * 0.37) % 3.4).toFixed(2)}s`); // non ondeggiano tutti insieme
+    el.hidden = true;
+    stratoQuartieri.append(el);
+    const x = scenaX(E - ORIGINE_MONDO[0]), z = scenaZ(N - ORIGINE_MONDO[1]);
+    return { el, filo: el.querySelector('.filo'), cartello: el.querySelector('.cartello'), x, z, y: quota - zMin, area, l: 0, a: 0, a0: { x0: x, x1: x, z0: z, z1: z } };
+  })
+  .sort((a, b) => b.area - a.area);
+// la larghezza dei cartelli si misura di nuovo quando arriva il carattere a pixel (prima la pagina usa un altro carattere)
+if (document.fonts) document.fonts.ready.then(() => { for (const q of quartieri) q.l = 0; daRidisegnare = Math.max(daRidisegnare, 1); });
+function posizionaQuartieri() {
+  if (!quartieri.length) return;
+  const zoom = camera.zoom;
+  const forza = Math.max(0, Math.min(1, (Q_INIZIO - zoom) / (Q_INIZIO - Q_PIENO)));
+  stratoQuartieri.style.opacity = forza;
+  if (forza <= 0) { for (const q of quartieri) q.el.hidden = true; return; }
+  const [w, h] = misuraMappa();
+  const messi = []; // riquadri dei cartelli già messi: [sinistra, alto, destra, basso]
+  for (const q of quartieri) {
+    punto.set(q.x, q.y, q.z).project(camera);
+    const xs = ((punto.x + 1) / 2) * w, ys = ((1 - punto.y) / 2) * h;
+    punto.set(q.x, q.y + ALTO_QUARTIERE, q.z).project(camera);
+    const ya = ((1 - punto.y) / 2) * h;
+    const filo = Math.max(44, Math.min(120, ys - ya)); // pixel tra il cartello e il terreno
+    let vedo = xs > -60 && xs < w + 60 && ys > 0 && ys < h + 20 && conSuolo(q.a0);
+    if (vedo && !q.l) { q.el.hidden = false; q.l = q.cartello.offsetWidth; q.a = q.cartello.offsetHeight; }
+    const sx = xs - q.l / 2, sy = ys - filo - 6 - q.a;
+    if (vedo) vedo = sx > 4 && sx + q.l < w - 4 && sy > 4; // il cartello intero dentro lo schermo
+    if (vedo) vedo = !messi.some(([a, b, c, d]) => sx < c + 6 && sx + q.l > a - 6 && sy < d + 4 && sy + q.a > b - 4);
+    q.el.hidden = !vedo;
+    if (!vedo) continue;
+    messi.push([sx, sy, sx + q.l, sy + q.a]);
+    q.el.style.transform = `translate(${Math.round(xs)}px, ${Math.round(ys)}px)`;
+    q.filo.style.height = `${Math.round(filo)}px`;
+    q.el.style.setProperty('--sopra', `${Math.round(filo) + 6}px`);
+  }
+}
+
 // (le fermate si collegano ai luoghi dentro costruisciQuadrato)
 const ancoreFermate = new Map(); // luogo -> punto in cima alla palina (coordinate della scena)
 let nFermate = 0;
@@ -2961,6 +3018,7 @@ function disegnaFotogramma() {
       // con un luogo acceso serve anche l'immagine dei numeri, per la riga d'oro
       if (sopra || scelto) disegnaNumeri();
       posizionaSegni();
+      posizionaQuartieri();
       posizionaCartellini();
       if (mezzi) mezzi.sotto(); // quale tram o bus sta sotto il mouse
     });
@@ -3043,6 +3101,7 @@ function impostaNotte(si) {
   // attorno alla mappa e nella pagina va il colore che il cielo ha dopo il passaggio finale, se no si vede lo stacco
   scenaFinale.background.set(si ? CIELO_NOTTE_PAGINA : CIELO_GIORNO);
   document.documentElement.style.setProperty('--cielo', si ? CIELO_NOTTE_PAGINA : CIELO_GIORNO);
+  document.documentElement.classList.toggle('notte', !!si); // i nomi dei quartieri si illuminano
   const b = document.getElementById('tasto-notte');
   if (b) { b.textContent = si ? tr('Giorno', 'Day') : tr('Notte', 'Night'); b.setAttribute('aria-pressed', si ? 'true' : 'false'); }
   daRidisegnare = 3;

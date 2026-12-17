@@ -5,6 +5,7 @@ Tutto quello che si vede nella mappa viene da queste fonti, elaborate da noi. Do
 | Cosa | Fonte | Licenza |
 |---|---|---|
 | Edifici, strade, marciapiedi, verde, acqua, ponti, portici, tettoie | [Carta tecnica del Comune di Torino](https://geoportale.comune.torino.it) | [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/deed.it) |
+| Nomi e centri dei 34 quartieri | ["Quartieri", Comune di Torino](https://aperto.comune.torino.it/dataset/quartieri) (file `quartieri_geo.zip` del geoportale, aggiornato il 17/10/2019) | CC BY (sul sito: Creative Commons Attribution; dal piè di pagina la 4.0) |
 | Alberi | Censimento "Alberate" del Comune di Torino ([geoportale](https://geoportale.comune.torino.it)); foto aeree del Comune (2018, 2023) per i colori dei tetti e per gli alberi non censiti | CC BY 4.0 |
 | Terreno (DTM 5 m, volo ICE 2009-2011), foto aerea AGEA 2024, altezze di controllo (BDTRE) | [Regione Piemonte, Geoportale](https://www.geoportale.piemonte.it) | CC BY 4.0 (la BDTRE: da riverificare, vedi DATI-LICENZE.md) |
 | Strisce pedonali, semafori, lampioni, binari, banchine e altri oggetti di strada | © [OpenStreetMap contributors](https://www.openstreetmap.org/copyright) | [ODbL 1.0](https://opendatacommons.org/licenses/odbl/1-0/) |

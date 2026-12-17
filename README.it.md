@@ -33,6 +33,7 @@ L'immagine non è disegnata a mano e non la genera un'IA: è una vera scena 3D, 
 - **Il terreno vero**, con la collina e le rive del Po, dai dati della Regione Piemonte.
 - **Strisce, semafori e binari** da OpenStreetMap.
 - **Monumenti** ricostruiti guardando foto e misure. Sono interpretazioni, non rilievi.
+- **I 34 quartieri** del Comune: allontanando lo zoom i loro nomi galleggiano sopra la città.
 
 Alcune cose sono verosimili, non vere: le auto parcheggiate, le finestre dei palazzi comuni, i dettagli dei tetti e gran parte dei lampioni li mette il programma.
 
